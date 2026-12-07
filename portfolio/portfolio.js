@@ -188,8 +188,9 @@
   if (HD) { const hv = $('.hero-video'); hv.src = '/portfolio/media/hero-reel-1080.mp4'; hv.play().catch(() => {}); }
 
   /* ---------- reveal on enter ---------- */
-  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: 0.25 });
-  $$('[data-reveal], .index-list li').forEach(el => io.observe(el));
+  // watch the parent: a target hidden by its own clip-path is never reported as visible
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.__reveal.classList.add('in')), { threshold: 0.2 });
+  $$('[data-reveal], .index-list li').forEach(el => { const w = el.hasAttribute('data-reveal') ? el.parentElement : el; w.__reveal = el; io.observe(w); });
 
   /* ---------- index hover peek (desktop only) ---------- */
   const peek = $('.index-peek'), pv = $('video', peek);

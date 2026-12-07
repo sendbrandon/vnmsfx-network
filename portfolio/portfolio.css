@@ -170,6 +170,9 @@ video { display: block; }
 [data-reveal].in { clip-path: inset(0 0 -10% 0); transform: none; }
 .contact-mail { margin-top: 6vh; align-self: flex-start; font-size: clamp(22px, 2.6vw, 44px); letter-spacing: -.03em; border-bottom: 1px solid currentColor; padding-bottom: 4px; transition: color .3s; }
 .contact-mail:hover { color: var(--acid); }
+.contact-links { margin-top: 6vh; display: flex; flex-wrap: wrap; gap: 18px 48px; align-items: baseline; }
+.contact-links .contact-mail { margin-top: 0; }
+.contact-alt { color: var(--dim); border-bottom-color: var(--line); }
 .contact-mail span { display: inline-block; transition: transform .3s; }
 .contact-mail:hover span { transform: translateX(8px); }
 .foot { margin-top: auto; padding-top: 14vh; display: flex; justify-content: space-between; align-items: center; color: var(--dim); }
