@@ -214,7 +214,7 @@
       lis.forEach(li => li.style.removeProperty('--p'));
     });
   }
-  $$('[data-reveal], .index-list li, .suite-list li, .brands').forEach(el => { const w = el.hasAttribute('data-reveal') ? el.parentElement : el; w.__reveal = el; io.observe(w); });
+  $$('[data-reveal], .index-list li, .brands').forEach(el => { const w = el.hasAttribute('data-reveal') ? el.parentElement : el; w.__reveal = el; io.observe(w); });
 
   /* ---------- index hover peek (desktop only) ---------- */
   const peek = $('.index-peek'), pv = $('video', peek);
@@ -256,6 +256,25 @@
   $('[data-close]', dlg).addEventListener('click', close);
   dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
   dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+
+  /* ---------- campaign suite: scroll picks the deliverable, its media plays ---------- */
+  const suite = $('[data-suite]');
+  if (suite) {
+    const vids = $$('video', suite);
+    let loaded = false, inView = false, on = -1;
+    const load = () => { if (loaded) return; loaded = true; vids.forEach(v => { v.src = `/portfolio/media/${v.dataset.src}${LOOP}.mp4`; }); };
+    const playOn = () => vids.forEach(v => { const live = inView && v.closest('.ss').classList.contains('live'); if (live && v.paused) v.play().catch(() => {}); else if (!live && !v.paused) v.pause(); });
+    new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; if (inView) load(); playOn(); }), { rootMargin: '50% 0px' }).observe(suite);
+    const stages = $$('.ss', suite);
+    const upd = () => {
+      const r = suite.getBoundingClientRect(), span = Math.max(1, suite.offsetHeight - innerHeight);
+      const p = clamp(-r.top / span);
+      const n = reduce ? 3 : Math.min(3, Math.floor(p * 4.6));
+      suite.style.setProperty('--t', map(p, .82, 1).toFixed(3));
+      if (n !== on) { on = n; suite.dataset.on = n; stages.forEach((st, i) => st.classList.toggle('live', i === n)); playOn(); }
+    };
+    addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  }
 
   /* ---------- go ---------- */
   measure();
