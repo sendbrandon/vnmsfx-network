@@ -190,7 +190,16 @@
   /* ---------- reveal on enter ---------- */
   // watch the parent: a target hidden by its own clip-path is never reported as visible
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.__reveal.classList.add('in')), { threshold: 0.2 });
-  $$('[data-reveal], .index-list li').forEach(el => { const w = el.hasAttribute('data-reveal') ? el.parentElement : el; w.__reveal = el; io.observe(w); });
+  $$('.brands-row li').forEach((li, i) => li.style.setProperty('--i', i));
+  // phones: the row is wider than the screen, so it drifts (a copy follows so the loop never gaps)
+  const row = $('.brands-row');
+  if (row && matchMedia('(max-width: 760px)').matches && !reduce) {
+    const set = [...row.children];
+    set.forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('img').alt = ''; row.append(c); });
+    const measure = () => { row.style.setProperty('--set', (row.children[set.length].offsetLeft - set[0].offsetLeft) + 'px'); row.classList.add('drift'); };
+    Promise.all(set.map(li => li.querySelector('img').decode().catch(() => {}))).then(measure);
+  }
+  $$('[data-reveal], .index-list li, .brands').forEach(el => { const w = el.hasAttribute('data-reveal') ? el.parentElement : el; w.__reveal = el; io.observe(w); });
 
   /* ---------- index hover peek (desktop only) ---------- */
   const peek = $('.index-peek'), pv = $('video', peek);
