@@ -39,7 +39,9 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   // 1080p loops wherever the frame is shown big enough to need them
-  const HD = Math.max(screen.width, screen.height) * devicePixelRatio >= 1600 && !(navigator.connection && navigator.connection.saveData);
+  // phones get the 720p loops: the frame is never wider than ~1200 px there, and 1080p would cost ~50 MB on cellular
+  const phone = !fine && Math.min(screen.width, screen.height) < 600;
+  const HD = !phone && Math.max(screen.width, screen.height) * devicePixelRatio >= 1600 && !(navigator.connection && navigator.connection.saveData);
   const LOOP = HD ? '-loop-1080' : '-loop';
   const chars = (txt, start = 0) => {
     // split on characters but keep entities like &nbsp; whole
@@ -155,7 +157,8 @@
         st.setProperty('--x', x.toFixed(4));
         st.setProperty('--sp', p.toFixed(4));
         sc.el.classList.toggle('meta-on', m > .5);
-        if (!reduce && on) {
+        // desktop scrubs the film with the scroll; touch screens play it (iOS seeks too slowly to scrub)
+        if (!reduce && on && fine) {
           const v = sc.video;
           seek(v, map(p, .02, .98) * (v.duration || 8));
           if (sc.tc && v.duration) sc.tc.textContent = `00:${String(Math.floor(v.currentTime)).padStart(2, '0')}:${String(Math.floor((v.currentTime % 1) * 24)).padStart(2, '0')}`;
@@ -259,8 +262,24 @@
   addEventListener('resize', measure);
   addEventListener('load', measure);
   new ResizeObserver(measure).observe(document.body);
-  // iOS will not seek a video that has never played; prime each one silently
-  $$('.film-video').forEach(v => { v.play().then(() => v.pause()).catch(() => {}); });
+  const films = $$('.film-video');
+  if (fine) {
+    // Safari will not seek a video that has never played; prime each one silently
+    films.forEach(v => { v.play().then(() => v.pause()).catch(() => {}); });
+  } else {
+    // touch: each film loops while its chapter is on screen, pauses when it leaves
+    const vio = new IntersectionObserver(es => es.forEach(e => {
+      const v = e.target.__v;
+      if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+    }), { rootMargin: '25% 0px' });
+    films.forEach(v => { v.loop = true; v.autoplay = true; v.closest('.film').__v = v; vio.observe(v.closest('.film')); });
+  }
+  // Low Power Mode blocks autoplay until the first touch; start whatever is on screen then
+  const wake = () => {
+    const hv = $('.hero-video'); if (hv.paused) hv.play().catch(() => {});
+    if (!fine) films.forEach(v => { const r = v.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight && v.paused) v.play().catch(() => {}); });
+  };
+  ['touchstart', 'touchend', 'click', 'scroll'].forEach(t => addEventListener(t, wake, { passive: true }));
   if (reduce) document.documentElement.classList.add('reduce');
   requestAnimationFrame(tick);
 })();
