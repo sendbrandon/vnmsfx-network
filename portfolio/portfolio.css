@@ -66,9 +66,10 @@ video { display: block; }
 .hero-line em { letter-spacing: -.03em; }
 .hero-sub {
   position: absolute; left: var(--pad); bottom: calc(var(--pad) + 8px); margin: 0; max-width: 21ch;
-  font-size: clamp(20px, 2.2vw, 34px); line-height: 1.08; letter-spacing: -.025em; font-weight: 450;
+  font-size: clamp(20px, 2.2vw, 34px); line-height: 1.08; letter-spacing: -.025em; font-weight: 450; color: var(--dim); max-width: 26ch;
   opacity: calc(.35 + var(--q) * .65); transform: translateY(calc((1 - var(--q)) * 24px));
 }
+.hero-sub strong { color: var(--bone); font-weight: 500; display: block; margin-bottom: .25em; }
 .hero-cue { position: absolute; right: var(--pad); bottom: calc(var(--pad) + 8px); margin: 0; opacity: calc(1 - var(--q)); }
 .hero-cue span { display: inline-block; animation: cue 1.6s ease-in-out infinite; }
 @keyframes cue { 50% { transform: translateY(5px); } }
