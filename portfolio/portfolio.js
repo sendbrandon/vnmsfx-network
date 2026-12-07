@@ -11,19 +11,25 @@
       logline: 'Forty years of hunting come down to one chimp general and the red storm crossing&nbsp;Mars.',
     },
     {
-      id: 'golden-hour', n: '02', title: ['Golden', 'Hour'], sub: 'A spec ad for Flora',
+      id: 'gta6', n: '02', title: ['0.4', 'Miles'], sub: 'Countdown to GTA&nbsp;6',
+      kind: 'Comedy short', label: 'VNMSFX Originals', runtime: '0:48', dur: 48.0,
+      year: '2026', extra: 'Made in 27 hours', accent: '#e8783a',
+      logline: 'Midnight, launch night. A delivery driver skips the last stop and drives off with a kid&rsquo;s PS5. Three friends on scooters and a pit bull chase him&nbsp;down.',
+    },
+    {
+      id: 'golden-hour', n: '03', title: ['Golden', 'Hour'], sub: 'A spec ad for Flora',
       kind: 'Spec commercial', label: 'Flora', runtime: '1:14', dur: 73.63,
       year: '2026', extra: 'Stylised 3D, felt and paint', accent: '#eaa64a',
       logline: '4:51 PM on a desert road. A director who can&rsquo;t say no wrecks a car shoot one client note at a&nbsp;time.',
     },
     {
-      id: 'dorian-mv', n: '03', title: ['Dorian', 'MV'], sub: 'The music video',
+      id: 'dorian-mv', n: '04', title: ['Dorian', 'MV'], sub: 'The music video',
       kind: 'Music video', label: 'VNMSFX Originals', runtime: '1:10', dur: 69.83,
       year: '2026', extra: 'Made in one day', accent: '#5fb6ae',
       logline: 'Dorian re-books his prom and shoots it like an expensive rap video. He never takes the mask&nbsp;off.',
     },
     {
-      id: 'dorian-ep1', n: '04', title: ['Dorian', 'Ep.&nbsp;1'], sub: 'The skit',
+      id: 'dorian-ep1', n: '05', title: ['Dorian', 'Ep.&nbsp;1'], sub: 'The skit',
       kind: 'Comedy short', label: 'VNMSFX Originals', runtime: '1:04', dur: 64.42,
       year: '2026', extra: 'Deadpan, played straight', accent: '#c9473a',
       logline: 'His mask is knotted from his girlfriend&rsquo;s $400 hair extensions. Her mother tied the&nbsp;knots.',
@@ -320,6 +326,17 @@
       if (n !== on) { on = n; suite.dataset.on = n; stages.forEach((st, i) => st.classList.toggle('live', i === n)); playOn(); wave.set(inView && n === 3); }
     };
     addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+
+    // pick what you need: the call button carries the picks into the email subject
+    const picks = $$('.suite-pick', suite), cta = $('[data-suite-cta]', suite);
+    const join = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' + ' + a[a.length - 1];
+    const sync = () => {
+      const on = picks.filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.pick);
+      const what = on.length === picks.length ? 'the full campaign' : join(on);
+      cta.innerHTML = (on.length ? `Book a call: ${what}` : 'Tell us what you need') + ' <span aria-hidden="true">&rarr;</span>';
+      cta.href = 'mailto:brandon@vnmsfx.com?subject=' + encodeURIComponent(on.length ? `Campaign call: ${what}` : 'Campaign call');
+    };
+    picks.forEach(b => b.addEventListener('click', () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); sync(); }));
   }
 
   /* ---------- go ---------- */
