@@ -59,8 +59,6 @@
     <li><a href="#${f.id}" data-peek="${f.id}" style="--accent:${f.accent}">
       <span class="ix-n mono">${f.n}</span>
       <span class="ix-t">${f.title[0]} <em>${f.title[1]}</em></span>
-      <span class="ix-k mono">${f.kind}</span>
-      <span class="ix-r mono">${f.runtime}</span>
     </a></li>`).join('');
 
   $('[data-films]').innerHTML = FILMS.map(f => {
@@ -73,7 +71,6 @@
           <video class="film-video" src="/portfolio/media/${f.id}${LOOP}.mp4" poster="/portfolio/media/${f.id}-poster.jpg" muted playsinline preload="auto"></video>
           <div class="film-shade"></div>
         </div>
-        <div class="film-top mono"><span>${f.n} / 04</span><span>${f.kind}</span><span>${f.label}</span></div>
         <h2 class="film-title" aria-label="${f.title.join(' ').replace(/&nbsp;/g, ' ')}">
           <span class="ft-a" aria-hidden="true">${a}</span>
           <span class="ft-b" aria-hidden="true"><em>${b}</em></span>
@@ -81,18 +78,11 @@
         <div class="film-meta">
           <p class="film-sub mono">${f.sub}</p>
           <p class="film-log">${f.logline}</p>
-          <dl class="film-spec mono">
-            <div><dt>Runtime</dt><dd>${f.runtime}</dd></div>
-            <div><dt>Year</dt><dd>${f.year}</dd></div>
-            <div><dt>Note</dt><dd>${f.extra}</dd></div>
-          </dl>
           <button class="film-play" data-play="${f.id}">
             <span class="fp-dot" aria-hidden="true"></span>
             <span>Watch the film</span>
-            <span class="mono fp-rt">${f.runtime}</span>
           </button>
         </div>
-        <div class="film-scrub mono" aria-hidden="true"><span data-scrub-tc>00:00</span><i><b></b></i><span>scroll to scrub</span></div>
       </div>
     </section>`;
   }).join('');
@@ -110,7 +100,6 @@
 
   const vh = () => innerHeight;
   const totalDur = FILMS.reduce((t, f) => t + f.dur, 0);
-  const tcEl = $('[data-tc]');
   const progEl = $('[data-progress]');
   const band = $('[data-band]');
   let lastY = scrollY, vel = 0, bandX = 0;
@@ -136,7 +125,6 @@
     const k = 1 - Math.pow(1 - 0.14, dt);
     vel += ((y - lastY) / Math.max(dt, 1) - vel) * Math.min(1, 0.15 * dt); lastY = y;
     const docP = clamp(y / (document.documentElement.scrollHeight - H));
-    tcEl.textContent = fmtTC(docP * totalDur);
     progEl.style.transform = `scaleX(${docP})`;
 
     scenes.forEach(sc => {
