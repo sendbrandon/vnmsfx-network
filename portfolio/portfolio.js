@@ -257,6 +257,71 @@
   dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
   dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
 
+  /* ---------- claim: strike "8 weeks" as the line scrolls up the screen ---------- */
+  const claim = $('[data-claim]');
+  if (claim) {
+    const cupd = () => { const r = claim.getBoundingClientRect(); claim.style.setProperty('--c', reduce ? 1 : ease(map(r.top, innerHeight * .75, innerHeight * .15)).toFixed(3)); };
+    addEventListener('scroll', cupd, { passive: true }); addEventListener('resize', cupd); cupd();
+  }
+
+  /* ---------- dot wave: a perspective grid of dots riding layered sines, transients rolling through ---------- */
+  function dotWave(cv) {
+    const cx = cv.getContext('2d'), COLS = phone ? 58 : 92, ROWS = phone ? 58 : 92;
+    let W = 0, H = 0, dpr = 1, raf = 0, run = false, t0 = performance.now();
+    const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; };
+    const draw = now => {
+      const t = (now - t0) / 1000;
+      if (cv.clientWidth !== W || cv.clientHeight !== H) size();
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
+      // the field spins, a kick drum pumps it, ripples fire from the centre, and a waveform runs across it
+      const fov = Math.min(W * .8, H * 1.55), cy = H * .5, spin = t * .55, cs = Math.cos(spin), sn = Math.sin(spin), tilt = .78;
+      const beatT = t % .469, kick = Math.exp(-beatT / .09), bar = Math.floor(t / .469);
+      for (let r = 0; r < ROWS; r++) {
+        const v = (r / (ROWS - 1) - .5) * 4;
+        for (let c = 0; c < COLS; c++) {
+          const u = (c / (COLS - 1) - .5) * 4, d = Math.hypot(u, v);
+          if (d > 2.05) continue;
+          const edge = 1 - Math.pow(d / 2.05, 3);
+          const env = .35 + .65 * Math.pow(Math.abs(Math.sin(u * 1.3 - t * 2.4) * Math.cos(v * .9 + t * 1.7)), .8);
+          const wave = Math.sin(u * 3.4 - t * 6.5) * .34 + Math.sin(u * 8.1 + t * 9) * .12 + Math.sin(v * 2.6 + t * 4.2) * .16;
+          const ripple = Math.sin(d * 6.5 - t * 9) * Math.exp(-d * .8) * (.18 + kick * .32);
+          const y = 1.7 * (env * wave * (.8 + kick * .5) + ripple + kick * .38 * Math.exp(-d * d * 2.2) * (bar % 4 === 0 ? 1.5 : 1)) * edge;
+          // spin around the vertical axis, then tilt toward the camera
+          const x = u * cs - v * sn, zr = u * sn + v * cs;
+          const yy = y * Math.cos(tilt) - zr * Math.sin(tilt), z = 4.6 + zr * Math.cos(tilt) + y * Math.sin(tilt);
+          const sx = W / 2 + x * fov / z, sy = cy - yy * fov / z;
+          const rad = Math.max(.6, 2.6 / z * (phone ? 1.15 : 1.4)), lit = y > .55;
+          cx.globalAlpha = Math.min(1, (.42 + Math.abs(y) * .9) * (1.3 - (z - 2.6) / 4));
+          cx.fillStyle = lit ? '#c8f02c' : '#ecebe5';
+          cx.fillRect(sx - rad, sy - rad, rad * 2, rad * 2);
+        }
+      }
+      cx.globalAlpha = 1;
+      if (run) raf = requestAnimationFrame(draw);
+    };
+    return { set(on) { if (on === run) return; run = on; if (on && !reduce) raf = requestAnimationFrame(draw); else { cancelAnimationFrame(raf); if (on) { size(); draw(performance.now()); } } } };
+  }
+
+  /* ---------- campaign suite: scroll picks the deliverable, its media plays ---------- */
+  const suite = $('[data-suite]');
+  if (suite) {
+    const vids = $$('video', suite);
+    let loaded = false, inView = false, on = -1;
+    const load = () => { if (loaded) return; loaded = true; vids.forEach(v => { v.src = `/portfolio/media/${v.dataset.src}${LOOP}.mp4`; }); };
+    const playOn = () => vids.forEach(v => { const live = inView && v.closest('.ss').classList.contains('live'); if (live && v.paused) v.play().catch(() => {}); else if (!live && !v.paused) v.pause(); });
+    const wave = dotWave($('[data-wave]', suite));
+    new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; if (inView) load(); playOn(); wave.set(inView && on === 3); }), { rootMargin: '50% 0px' }).observe(suite);
+    const stages = $$('.ss', suite);
+    const upd = () => {
+      const r = suite.getBoundingClientRect(), span = Math.max(1, suite.offsetHeight - innerHeight);
+      const p = clamp(-r.top / span);
+      const n = reduce ? 3 : Math.min(3, Math.floor(p * 4.6));
+      suite.style.setProperty('--t', map(p, .82, 1).toFixed(3));
+      if (n !== on) { on = n; suite.dataset.on = n; stages.forEach((st, i) => st.classList.toggle('live', i === n)); playOn(); wave.set(inView && n === 3); }
+    };
+    addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  }
+
   /* ---------- go ---------- */
   measure();
   addEventListener('resize', measure);

@@ -49,6 +49,16 @@
     </div>
   </section>
 
+  <!-- CLAIM: the one thing a skimmer must see -->
+  <section class="claim" data-claim aria-label="A full campaign in 10 days, not 8 weeks">
+    <p class="claim-h" aria-hidden="true">
+      <span class="claim-a">A full campaign in</span>
+      <em class="claim-b">10&nbsp;days.</em>
+      <span class="claim-old">Not&nbsp;8&nbsp;weeks.</span>
+    </p>
+    <a class="claim-link" href="#suite">See what&rsquo;s in it <span aria-hidden="true">&darr;</span></a>
+  </section>
+
   <!-- BRANDS: lights follow the cursor -->
   <section class="brands" aria-labelledby="brands-h">
     <div class="brands-head">
@@ -86,6 +96,43 @@
   </section>
 
   <div data-films></div>
+
+  <!-- THE SUITE: the campaign builds itself as you scroll -->
+  <section class="suite" id="suite" aria-labelledby="suite-h" data-suite data-on="0">
+    <div class="suite-pin">
+      <div class="suite-copy">
+        <p class="mono suite-k">The campaign suite</p>
+        <h2 id="suite-h" class="suite-h">What you get in <em>10&nbsp;days.</em></h2>
+        <ol class="suite-steps">
+          <li><span class="suite-n">1</span><span class="suite-t">30-second hero film</span></li>
+          <li><span class="suite-n">3</span><span class="suite-t">15-second paid social cutdowns</span></li>
+          <li><span class="suite-n">6</span><span class="suite-t">High-res key art campaign stills</span></li>
+          <li><span class="suite-n">+</span><span class="suite-t">Custom sound design and a licensed score</span></li>
+        </ol>
+        <div class="suite-time" aria-hidden="true">
+          <div class="st st-new"><b></b><span>10 days</span></div>
+          <div class="st st-old"><b></b><span>8 weeks</span></div>
+        </div>
+        <a class="suite-cta" href="mailto:brandon@vnmsfx.com?subject=Campaign%20suite%20call">Book a call <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="suite-stage" aria-hidden="true">
+        <div class="ss ss-hero"><video data-src="war-chimps" muted loop playsinline preload="none" poster="/portfolio/media/war-chimps-poster.jpg"></video></div>
+        <div class="ss ss-cuts">
+          <video data-src="golden-hour" muted loop playsinline preload="none" poster="/portfolio/media/golden-hour-poster.jpg" style="--k:0"></video>
+          <video data-src="dorian-mv" muted loop playsinline preload="none" poster="/portfolio/media/dorian-mv-poster.jpg" style="--k:1"></video>
+          <video data-src="dorian-ep1" muted loop playsinline preload="none" poster="/portfolio/media/dorian-ep1-poster.jpg" style="--k:2"></video>
+        </div>
+        <div class="ss ss-stills">
+          <img src="/portfolio/media/golden-hour-poster.jpg" alt="" loading="lazy" style="--k:0;--f:-2;object-position:62% 50%">
+          <img src="/portfolio/media/dorian-ep1-poster.jpg" alt="" loading="lazy" style="--k:1;--f:2;object-position:50% 45%">
+          <img src="/portfolio/media/dorian-mv-poster.jpg" alt="" loading="lazy" style="--k:2;--f:-1;object-position:40% 40%">
+          <img src="/portfolio/media/hero-reel.jpg" alt="" loading="lazy" style="--k:3;--f:1;object-position:50% 40%">
+          <img src="/portfolio/media/war-chimps-poster.jpg" alt="" loading="lazy" style="--k:4;--f:0;object-position:50% 30%">
+        </div>
+        <div class="ss ss-sound"><canvas data-wave></canvas></div>
+      </div>
+    </div>
+  </section>
 
   <!-- BAND: speed follows the scroll -->
   <section class="band" aria-label="How we work">
