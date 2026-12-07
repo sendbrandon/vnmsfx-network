@@ -59,8 +59,6 @@
     <li><a href="#${f.id}" data-peek="${f.id}" style="--accent:${f.accent}">
       <span class="ix-n mono">${f.n}</span>
       <span class="ix-t">${f.title[0]} <em>${f.title[1]}</em></span>
-      <span class="ix-k mono">${f.kind}</span>
-      <span class="ix-r mono">${f.runtime}</span>
     </a></li>`).join('');
 
   $('[data-films]').innerHTML = FILMS.map(f => {
@@ -73,7 +71,6 @@
           <video class="film-video" src="/portfolio/media/${f.id}${LOOP}.mp4" poster="/portfolio/media/${f.id}-poster.jpg" muted playsinline preload="auto"></video>
           <div class="film-shade"></div>
         </div>
-        <div class="film-top mono"><span>${f.n} / 04</span><span>${f.kind}</span><span>${f.label}</span></div>
         <h2 class="film-title" aria-label="${f.title.join(' ').replace(/&nbsp;/g, ' ')}">
           <span class="ft-a" aria-hidden="true">${a}</span>
           <span class="ft-b" aria-hidden="true"><em>${b}</em></span>
@@ -81,18 +78,11 @@
         <div class="film-meta">
           <p class="film-sub mono">${f.sub}</p>
           <p class="film-log">${f.logline}</p>
-          <dl class="film-spec mono">
-            <div><dt>Runtime</dt><dd>${f.runtime}</dd></div>
-            <div><dt>Year</dt><dd>${f.year}</dd></div>
-            <div><dt>Note</dt><dd>${f.extra}</dd></div>
-          </dl>
           <button class="film-play" data-play="${f.id}">
             <span class="fp-dot" aria-hidden="true"></span>
             <span>Watch the film</span>
-            <span class="mono fp-rt">${f.runtime}</span>
           </button>
         </div>
-        <div class="film-scrub mono" aria-hidden="true"><span data-scrub-tc>00:00</span><i><b></b></i><span>scroll to scrub</span></div>
       </div>
     </section>`;
   }).join('');
@@ -110,7 +100,6 @@
 
   const vh = () => innerHeight;
   const totalDur = FILMS.reduce((t, f) => t + f.dur, 0);
-  const tcEl = $('[data-tc]');
   const progEl = $('[data-progress]');
   const band = $('[data-band]');
   let lastY = scrollY, vel = 0, bandX = 0;
@@ -136,7 +125,6 @@
     const k = 1 - Math.pow(1 - 0.14, dt);
     vel += ((y - lastY) / Math.max(dt, 1) - vel) * Math.min(1, 0.15 * dt); lastY = y;
     const docP = clamp(y / (document.documentElement.scrollHeight - H));
-    tcEl.textContent = fmtTC(docP * totalDur);
     progEl.style.transform = `scaleX(${docP})`;
 
     scenes.forEach(sc => {
@@ -190,7 +178,40 @@
   /* ---------- reveal on enter ---------- */
   // watch the parent: a target hidden by its own clip-path is never reported as visible
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.__reveal.classList.add('in')), { threshold: 0.2 });
-  $$('[data-reveal], .index-list li').forEach(el => { const w = el.hasAttribute('data-reveal') ? el.parentElement : el; w.__reveal = el; io.observe(w); });
+  $$('.brands-row li').forEach((li, i) => li.style.setProperty('--i', i));
+  // brands: one line that drifts sideways (a copy follows so the loop never gaps); pauses under the cursor
+  const brow = $('[data-brands]');
+  if (brow && !reduce) {
+    const orig = [...brow.children];
+    orig.forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('img').alt = ''; brow.append(c); });
+    const measure = () => {
+      const set = brow.children[orig.length].offsetLeft - orig[0].offsetLeft;
+      brow.style.setProperty('--set', set + 'px');
+      brow.style.setProperty('--dur', Math.round(set / 45) + 's');
+    };
+    brow.classList.add('drift');
+    Promise.all(orig.map(li => li.querySelector('img').decode().catch(() => {}))).then(measure);
+    addEventListener('resize', measure);
+  }
+  // each logo brightens with the cursor's distance, a soft key light follows it
+  if (brow && fine && !reduce) {
+    const lis = [...brow.children];
+    brow.addEventListener('pointermove', e => {
+      const r = brow.getBoundingClientRect();
+      brow.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      brow.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      lis.forEach(li => {
+        const c = li.getBoundingClientRect(), d = Math.hypot(e.clientX - (c.left + c.width / 2), e.clientY - (c.top + c.height / 2));
+        const p = Math.max(0, 1 - d / (c.width * 1.1));
+        li.style.setProperty('--p', p.toFixed(3));
+      });
+    });
+    brow.addEventListener('pointerleave', () => {
+      brow.style.setProperty('--mx', '-999px');
+      lis.forEach(li => li.style.removeProperty('--p'));
+    });
+  }
+  $$('[data-reveal], .index-list li, .brands').forEach(el => { const w = el.hasAttribute('data-reveal') ? el.parentElement : el; w.__reveal = el; io.observe(w); });
 
   /* ---------- index hover peek (desktop only) ---------- */
   const peek = $('.index-peek'), pv = $('video', peek);
