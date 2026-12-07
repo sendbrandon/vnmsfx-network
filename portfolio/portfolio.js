@@ -200,8 +200,8 @@
       brow.style.setProperty('--mx', (e.clientX - r.left) + 'px');
       brow.style.setProperty('--my', (e.clientY - r.top) + 'px');
       lis.forEach(li => {
-        const c = li.getBoundingClientRect(), d = Math.abs(e.clientX - (c.left + c.width / 2));
-        const p = Math.max(0, 1 - d / (c.width * 1.6));
+        const c = li.getBoundingClientRect(), d = Math.hypot(e.clientX - (c.left + c.width / 2), e.clientY - (c.top + c.height / 2));
+        const p = Math.max(0, 1 - d / (c.width * 1.1));
         li.style.setProperty('--p', p.toFixed(3));
       });
     });
