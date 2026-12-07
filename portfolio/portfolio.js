@@ -214,7 +214,7 @@
       lis.forEach(li => li.style.removeProperty('--p'));
     });
   }
-  $$('[data-reveal], .index-list li, .brands').forEach(el => { const w = el.hasAttribute('data-reveal') ? el.parentElement : el; w.__reveal = el; io.observe(w); });
+  $$('[data-reveal], .index-list li, .suite-list li, .brands').forEach(el => { const w = el.hasAttribute('data-reveal') ? el.parentElement : el; w.__reveal = el; io.observe(w); });
 
   /* ---------- index hover peek (desktop only) ---------- */
   const peek = $('.index-peek'), pv = $('video', peek);
