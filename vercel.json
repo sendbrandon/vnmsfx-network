@@ -20,33 +20,38 @@
   ],
   "redirects": [
     {
+      "source": "/tv",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/saints-clips/depot-gate",
       "destination": "/saints-watch?video=depot-gate",
       "permanent": false
     },
     {
       "source": "/creative-sprint",
-      "destination": "/tv#commercial-options",
+      "destination": "/",
       "permanent": false
     },
     {
       "source": "/li",
-      "destination": "/tv?utm_source=linkedin&utm_medium=dm&utm_campaign=recipient",
+      "destination": "/?utm_source=linkedin&utm_medium=dm&utm_campaign=recipient",
       "permanent": false
     },
     {
       "source": "/x",
-      "destination": "/tv?utm_source=x&utm_medium=dm&utm_campaign=recipient",
+      "destination": "/?utm_source=x&utm_medium=dm&utm_campaign=recipient",
       "permanent": false
     },
     {
       "source": "/ig",
-      "destination": "/tv?utm_source=instagram&utm_medium=dm&utm_campaign=recipient",
+      "destination": "/?utm_source=instagram&utm_medium=dm&utm_campaign=recipient",
       "permanent": false
     },
     {
       "source": "/mail",
-      "destination": "/tv?utm_source=email&utm_medium=pitch&utm_campaign=recipient",
+      "destination": "/?utm_source=email&utm_medium=pitch&utm_campaign=recipient",
       "permanent": false
     },
     {
@@ -88,7 +93,7 @@
     },
     {
       "source": "/case-studies/sweet-vegan",
-      "destination": "/tv",
+      "destination": "/",
       "permanent": true
     },
     {
