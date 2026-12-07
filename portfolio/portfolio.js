@@ -1,0 +1,245 @@
+/* VNMSFX portfolio: scroll engine. No dependencies. */
+(() => {
+  const FILMS = [
+    {
+      id: 'war-chimps', n: '01', title: ['War', 'Chimps'], sub: 'GOMBE, the trailer',
+      kind: 'Series trailer', label: 'VNMSFX Originals', runtime: '0:53', dur: 52.83,
+      year: '2026', extra: 'Premieres 02.12.27', accent: '#d8403b',
+      // full-quality cut (45.9 Mbps, the social master) lives in Vercel Blob; too big for Git.
+      // Paste its URL here. Empty = fall back to the 1080p file in /portfolio/media.
+      hq: '',
+      logline: 'Forty years of hunting come down to one chimp general and the red storm crossing&nbsp;Mars.',
+    },
+    {
+      id: 'golden-hour', n: '02', title: ['Golden', 'Hour'], sub: 'A spec ad for Flora',
+      kind: 'Spec commercial', label: 'Flora', runtime: '1:14', dur: 73.63,
+      year: '2026', extra: 'Stylised 3D, felt and paint', accent: '#eaa64a',
+      logline: '4:51 PM on a desert road. A director who can&rsquo;t say no wrecks a car shoot one client note at a&nbsp;time.',
+    },
+    {
+      id: 'dorian-mv', n: '03', title: ['Dorian', 'MV'], sub: 'The music video',
+      kind: 'Music video', label: 'VNMSFX Originals', runtime: '1:10', dur: 69.83,
+      year: '2026', extra: 'Made in one day', accent: '#5fb6ae',
+      logline: 'Dorian re-books his prom and shoots it like an expensive rap video. He never takes the mask&nbsp;off.',
+    },
+    {
+      id: 'dorian-ep1', n: '04', title: ['Dorian', 'Ep.&nbsp;1'], sub: 'The skit',
+      kind: 'Comedy short', label: 'VNMSFX Originals', runtime: '1:04', dur: 64.42,
+      year: '2026', extra: 'Deadpan, played straight', accent: '#c9473a',
+      logline: 'His mask is knotted from his girlfriend&rsquo;s $400 hair extensions. Her mother tied the&nbsp;knots.',
+    },
+  ];
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const map = (v, a, b) => clamp((v - a) / (b - a));
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const easeIO = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  // 1080p loops wherever the frame is shown big enough to need them
+  const HD = Math.max(screen.width, screen.height) * devicePixelRatio >= 1600 && !(navigator.connection && navigator.connection.saveData);
+  const LOOP = HD ? '-loop-1080' : '-loop';
+  const chars = (txt, start = 0) => {
+    // split on characters but keep entities like &nbsp; whole
+    const parts = txt.match(/&[a-z]+;|./g) || [];
+    return parts.map((c, i) => `<span class="ch" style="--i:${start + i}">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+  };
+
+  /* ---------- logo (inline so it takes currentColor) ---------- */
+  fetch('/assets/logo.svg').then(r => r.text()).then(svg => {
+    const clean = svg.replace(/<\?xml[^>]*>/, '').replace(/<!DOCTYPE[^>]*>/, '').replace(/<metadata>[\s\S]*?<\/metadata>/, '')
+      .replace(/width="[^"]*"\s*height="[^"]*"/, '');
+    $$('[data-logo]').forEach(el => { el.innerHTML = clean; el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'VNMSFX'); });
+  }).catch(() => $$('[data-logo]').forEach(el => (el.textContent = 'VNMSFX')));
+
+  /* ---------- build index + chapters ---------- */
+  $('[data-index]').innerHTML = FILMS.map(f => `
+    <li><a href="#${f.id}" data-peek="${f.id}" style="--accent:${f.accent}">
+      <span class="ix-n mono">${f.n}</span>
+      <span class="ix-t">${f.title[0]} <em>${f.title[1]}</em></span>
+      <span class="ix-k mono">${f.kind}</span>
+      <span class="ix-r mono">${f.runtime}</span>
+    </a></li>`).join('');
+
+  $('[data-films]').innerHTML = FILMS.map(f => {
+    const a = chars(f.title[0]);
+    const b = chars(f.title[1], (f.title[0].match(/&[a-z]+;|./g) || []).length + 1);
+    return `
+    <section class="film" id="${f.id}" data-scene="film" data-film="${f.id}" style="--accent:${f.accent}">
+      <div class="pin">
+        <div class="film-frame">
+          <video class="film-video" src="/portfolio/media/${f.id}${LOOP}.mp4" poster="/portfolio/media/${f.id}-poster.jpg" muted playsinline preload="auto"></video>
+          <div class="film-shade"></div>
+        </div>
+        <div class="film-top mono"><span>${f.n} / 04</span><span>${f.kind}</span><span>${f.label}</span></div>
+        <h2 class="film-title" aria-label="${f.title.join(' ').replace(/&nbsp;/g, ' ')}">
+          <span class="ft-a" aria-hidden="true">${a}</span>
+          <span class="ft-b" aria-hidden="true"><em>${b}</em></span>
+        </h2>
+        <div class="film-meta">
+          <p class="film-sub mono">${f.sub}</p>
+          <p class="film-log">${f.logline}</p>
+          <dl class="film-spec mono">
+            <div><dt>Runtime</dt><dd>${f.runtime}</dd></div>
+            <div><dt>Year</dt><dd>${f.year}</dd></div>
+            <div><dt>Note</dt><dd>${f.extra}</dd></div>
+          </dl>
+          <button class="film-play" data-play="${f.id}">
+            <span class="fp-dot" aria-hidden="true"></span>
+            <span>Watch the film</span>
+            <span class="mono fp-rt">${f.runtime}</span>
+          </button>
+        </div>
+        <div class="film-scrub mono" aria-hidden="true"><span data-scrub-tc>00:00</span><i><b></b></i><span>scroll to scrub</span></div>
+      </div>
+    </section>`;
+  }).join('');
+
+  /* ---------- scenes ---------- */
+  const scenes = $$('[data-scene]').map(el => ({
+    el, type: el.dataset.scene, p: 0, s: 0,
+    video: $('video', el), tc: $('[data-scrub-tc]', el), top: 0, h: 0,
+  }));
+
+  const measure = () => {
+    const y = scrollY;
+    scenes.forEach(sc => { const r = sc.el.getBoundingClientRect(); sc.top = r.top + y; sc.h = sc.el.offsetHeight; });
+  };
+
+  const vh = () => innerHeight;
+  const totalDur = FILMS.reduce((t, f) => t + f.dur, 0);
+  const tcEl = $('[data-tc]');
+  const progEl = $('[data-progress]');
+  const band = $('[data-band]');
+  let lastY = scrollY, vel = 0, bandX = 0;
+
+  const fmtTC = s => {
+    const fr = Math.floor((s % 1) * 24), t = Math.floor(s);
+    const p = n => String(n).padStart(2, '0');
+    return `${p(Math.floor(t / 3600))}:${p(Math.floor(t / 60) % 60)}:${p(t % 60)}:${p(fr)}`;
+  };
+
+  // seek only when the decoder is free, so scrubbing never stacks up
+  const seek = (v, t) => {
+    if (!v || !v.duration || v.seeking) return;
+    const target = clamp(t, 0, v.duration - 0.05);
+    if (Math.abs(v.currentTime - target) > 1 / 30) v.currentTime = target;
+  };
+
+  let lastT = performance.now();
+  const tick = (now = performance.now()) => {
+    const y = scrollY, H = vh();
+    // frame-rate independent smoothing: same feel at 30, 60 or 120 fps
+    const dt = Math.min(1000, now - lastT) / 16.667; lastT = now;
+    const k = 1 - Math.pow(1 - 0.14, dt);
+    vel += ((y - lastY) / Math.max(dt, 1) - vel) * Math.min(1, 0.15 * dt); lastY = y;
+    const docP = clamp(y / (document.documentElement.scrollHeight - H));
+    tcEl.textContent = fmtTC(docP * totalDur);
+    progEl.style.transform = `scaleX(${docP})`;
+
+    scenes.forEach(sc => {
+      const span = Math.max(1, sc.h - H);
+      const target = clamp((y - sc.top) / span);
+      // smooth toward the scroll so motion feels weighted, not stepped
+      sc.s += (target - sc.s) * (reduce ? 1 : k);
+      if (Math.abs(target - sc.s) < 0.0005) sc.s = target;
+      const p = sc.s;
+      const on = y + H > sc.top && y < sc.top + sc.h;
+      if (!on && sc.wasOff) return;
+      sc.wasOff = !on;
+      const st = sc.el.style;
+
+      if (reduce) return;
+      if (sc.type === 'hero') {
+        const o = easeIO(map(p, 0, .75));
+        st.setProperty('--o', o.toFixed(4));
+        st.setProperty('--q', ease(map(p, .7, 1)).toFixed(4));
+      } else {
+        const a = ease(map(p, 0, .14));
+        const o = easeIO(map(p, .1, .46));
+        const m = ease(map(p, .56, .74));
+        const x = map(p, .92, 1);
+        st.setProperty('--a', a.toFixed(4));
+        st.setProperty('--o', o.toFixed(4));
+        st.setProperty('--m', m.toFixed(4));
+        st.setProperty('--x', x.toFixed(4));
+        st.setProperty('--sp', p.toFixed(4));
+        sc.el.classList.toggle('meta-on', m > .5);
+        if (!reduce && on) {
+          const v = sc.video;
+          seek(v, map(p, .02, .98) * (v.duration || 8));
+          if (sc.tc && v.duration) sc.tc.textContent = `00:${String(Math.floor(v.currentTime)).padStart(2, '0')}:${String(Math.floor((v.currentTime % 1) * 24)).padStart(2, '0')}`;
+        }
+      }
+    });
+
+    // band drifts on its own and leans into scroll speed
+    if (band) {
+      bandX -= (0.6 + Math.abs(vel) * 0.35) * Math.min(dt, 4);
+      const w = band.scrollWidth / 2;
+      if (-bandX > w) bandX += w;
+      band.style.transform = `translate3d(${bandX}px,0,0) skewX(${clamp(-vel * 0.12, -10, 10)}deg)`;
+    }
+    requestAnimationFrame(tick);
+  };
+
+  if (HD) { const hv = $('.hero-video'); hv.src = '/portfolio/media/hero-reel-1080.mp4'; hv.play().catch(() => {}); }
+
+  /* ---------- reveal on enter ---------- */
+  // watch the parent: a target hidden by its own clip-path is never reported as visible
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.__reveal.classList.add('in')), { threshold: 0.2 });
+  $$('[data-reveal], .index-list li').forEach(el => { const w = el.hasAttribute('data-reveal') ? el.parentElement : el; w.__reveal = el; io.observe(w); });
+
+  /* ---------- index hover peek (desktop only) ---------- */
+  const peek = $('.index-peek'), pv = $('video', peek);
+  pv.muted = true;
+  if (fine) {
+    let px = 0, py = 0, tx = 0, ty = 0;
+    $('.index').addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; });
+    $$('[data-peek]').forEach(a => {
+      a.addEventListener('pointerenter', () => {
+        const src = `/portfolio/media/${a.dataset.peek}-loop.mp4`; // peek is small, 720p is plenty
+        if (!pv.src.endsWith(src)) { pv.src = src; }
+        pv.play().catch(() => {});
+        peek.classList.add('on');
+      });
+      a.addEventListener('pointerleave', () => { peek.classList.remove('on'); });
+    });
+    const follow = () => {
+      px += (tx - px) * 0.16; py += (ty - py) * 0.16;
+      peek.style.transform = `translate3d(${px}px,${py}px,0) translate(-50%,-50%) rotate(${clamp((tx - px) * 0.04, -6, 6)}deg)`;
+      requestAnimationFrame(follow);
+    };
+    follow();
+  }
+
+  /* ---------- player ---------- */
+  const dlg = $('[data-player]'), dv = $('video', dlg), cap = $('.player-cap', dlg);
+  const big = () => Math.min(screen.width, screen.height) * devicePixelRatio >= 900 && !(navigator.connection && navigator.connection.saveData);
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-play]');
+    if (!b) return;
+    const f = FILMS.find(x => x.id === b.dataset.play);
+    dv.src = big() && f.hq ? f.hq : `/portfolio/media/${f.id}-${big() ? '1080' : '720'}.mp4`;
+    dv.poster = `/portfolio/media/${f.id}-poster.jpg`;
+    cap.innerHTML = `${f.n} &nbsp; ${f.title.join(' ')} &nbsp;/&nbsp; ${f.sub}`;
+    dlg.showModal();
+    dv.play().catch(() => {});
+  });
+  const close = () => { dv.pause(); dv.removeAttribute('src'); dv.load(); dlg.close(); };
+  $('[data-close]', dlg).addEventListener('click', close);
+  dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
+  dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+
+  /* ---------- go ---------- */
+  measure();
+  addEventListener('resize', measure);
+  addEventListener('load', measure);
+  new ResizeObserver(measure).observe(document.body);
+  // iOS will not seek a video that has never played; prime each one silently
+  $$('.film-video').forEach(v => { v.play().then(() => v.pause()).catch(() => {}); });
+  if (reduce) document.documentElement.classList.add('reduce');
+  requestAnimationFrame(tick);
+})();

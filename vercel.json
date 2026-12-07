@@ -15,7 +15,7 @@
     },
     {
       "source": "/",
-      "destination": "/tv"
+      "destination": "/portfolio"
     }
   ],
   "redirects": [
@@ -26,27 +26,27 @@
     },
     {
       "source": "/creative-sprint",
-      "destination": "/#commercial-options",
+      "destination": "/tv#commercial-options",
       "permanent": false
     },
     {
       "source": "/li",
-      "destination": "/?utm_source=linkedin&utm_medium=dm&utm_campaign=recipient",
+      "destination": "/tv?utm_source=linkedin&utm_medium=dm&utm_campaign=recipient",
       "permanent": false
     },
     {
       "source": "/x",
-      "destination": "/?utm_source=x&utm_medium=dm&utm_campaign=recipient",
+      "destination": "/tv?utm_source=x&utm_medium=dm&utm_campaign=recipient",
       "permanent": false
     },
     {
       "source": "/ig",
-      "destination": "/?utm_source=instagram&utm_medium=dm&utm_campaign=recipient",
+      "destination": "/tv?utm_source=instagram&utm_medium=dm&utm_campaign=recipient",
       "permanent": false
     },
     {
       "source": "/mail",
-      "destination": "/?utm_source=email&utm_medium=pitch&utm_campaign=recipient",
+      "destination": "/tv?utm_source=email&utm_medium=pitch&utm_campaign=recipient",
       "permanent": false
     },
     {
@@ -63,11 +63,6 @@
       "source": "/mail-sprint",
       "destination": "/creative-sprint?utm_source=email&utm_medium=pitch&utm_campaign=sprint",
       "permanent": false
-    },
-    {
-      "source": "/tv",
-      "destination": "/",
-      "permanent": true
     },
     {
       "source": "/",
@@ -93,7 +88,7 @@
     },
     {
       "source": "/case-studies/sweet-vegan",
-      "destination": "/",
+      "destination": "/tv",
       "permanent": true
     },
     {
