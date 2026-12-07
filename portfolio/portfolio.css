@@ -314,8 +314,14 @@ video { display: block; }
   .suite-k { margin-bottom: 1.6vh; }
   .suite-h { font-size: 10vw; }
   .suite-steps { margin-top: 2.4vh; border-top: 0; display: grid; }
-  .suite-steps li { grid-area: 1 / 1; border-bottom: 0; opacity: 0; padding: 0; }
+  /* rows share one cell: the old row clears out fast, the new one waits, so two never overlap */
+  .suite-steps li { grid-area: 1 / 1; border-bottom: 0; opacity: 0; padding: 0; visibility: hidden; transform: translateY(-10px);
+    transition: opacity .16s, transform .16s, visibility 0s .16s; }
   .suite-steps li:has([aria-pressed="true"]) { opacity: 0; }
+  .suite[data-on="0"] .suite-steps li:nth-child(1), .suite[data-on="1"] .suite-steps li:nth-child(2),
+  .suite[data-on="2"] .suite-steps li:nth-child(3), .suite[data-on="3"] .suite-steps li:nth-child(4) {
+    opacity: 1; visibility: visible; transform: none;
+    transition: opacity .3s .18s, transform .5s cubic-bezier(.2,.7,.1,1) .18s, visibility 0s .18s; }
   .suite-pick { padding: 0; }
   .suite-pick::after { left: -10px; }
   .suite-sub { font-size: 15px; margin-top: 1.4vh; }
