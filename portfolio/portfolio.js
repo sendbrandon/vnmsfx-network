@@ -36,6 +36,16 @@
     },
   ];
 
+  // 32px stills, shown blurred the instant the page paints, before posters or video arrive
+  const LQIP = {
+    'war-chimps': 'data:image/jpeg;base64,/9j//gAQTGF2YzYyLjI4LjEwMgD/2wBDAAgQEBMQExYWFhYWFhoYGhsbGxoaGhobGxsdHR0iIiIdHR0bGx0dICAiIiUmJSMjIiMmJigoKDAwLi44ODpFRVP/xABvAAADAQEBAAAAAAAAAAAAAAACAwQBBwUBAQEBAQEBAAAAAAAAAAAAAAABBAMCBRAAAQMCBQIHAQAAAAAAAAAAAQIDABExIRJBMnHBwtHhQoHxYSITEQEBAQEAAwEAAAAAAAAAAAAAAUERIiFxMf/AABEIABIAIAMBIgACEgADEgD/2gAMAwEAAhEDEQA/AOYtNOPlRTjQD6uTDVVlskhNVVGtRjp7yZh0pUaV0gPPFScpJwxTySamcNWfr6Nvh36wdWJSooCincnyrPPdbJFQLJHzKG315MhP5uAek3+lLn0pjStF9xmQt7ohy44jm90S5ccT3pqhzfbC8ILfbDHSSlFf/9k=',
+    'gta6': 'data:image/jpeg;base64,/9j//gAQTGF2YzYyLjI4LjEwMgD/2wBDAAgQEBMQExYWFhYWFhoYGhsbGxoaGhobGxsdHR0iIiIdHR0bGx0dICAiIiUmJSMjIiMmJigoKDAwLi44ODpFRVP/xABvAAEBAQEAAAAAAAAAAAAAAAAFBgIEAQEBAQEBAAAAAAAAAAAAAAAAAgMBBBAAAgAEAwYHAQEAAAAAAAAAAQIDABEhBDESIkFCsVFxMhOBcsGRM9EFEQADAQEBAQEAAAAAAAAAAAAAASECMRFBcf/AABEIABIAIAMBIgACEgADEgD/2gAMAwEAAhEDEQA/AJH/AC8PH81QybAOup4dki2+9aGa7H4TzEV7VVhXLwnP6zmXg4nVbUUPWgPOevGY4BBDU3OZ6U/s89o8p5fIUTywIbMwZiCCDrvRQN2YrXtNVGgQTC0mKoBcsL5jTbcZg4sUWFCCcyDskbrdZ6tTQxpfMfamSdf6Eid5mHyU31taSkMwpJiHaX2LK0KSX8S+xZ6DMGH4e3zLWJ/RvTkJEfh7fMtYn9G9OQmvo+kvgfD/2Q==',
+    'golden-hour': 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD//gAQTGF2YzYyLjI4LjEwMgD/2wBDAAgQEBMQExYWFhYWFhoYGhsbGxoaGhobGxsdHR0iIiIdHR0bGx0dICAiIiUmJSMjIiMmJigoKDAwLi44ODpFRVP/xAB8AAEBAQEBAAAAAAAAAAAAAAAGBwMFBAEAAgMBAAAAAAAAAAAAAAAABQQAAQIDEAABAgQFAwIHAQAAAAAAAAABAhEAAyESBDFBBRMycVGxoTOyc4FyNGNhEQABAwMDBAMBAAAAAAAAAAABAgARITFxAwQSMkHBobFhkRP/wAARCAASACADASIAAhIAAxIA/9oADAMBAAIRAxEAPwDlKRCC24ImBHJewP8AO0Bx92pTKPLeJaQJhFWtJArcWeF/FhpY4lYgIMuigwBJNbg+hBpCupYZY9INZmvZtbVJ/oRFxT9ZlROmEqAEmfTmsuYszV3ptSFEFKFZu7UzjBiTkYYvt2GmGYmYqar/AGrkZeI5223YmbMCckuRTR6D39oJogTV8CkFCpHZgt4hZ4jiZrMVb51V8hW5r8vzY5KeVVB0DSCExSlWkkmjVPhRhnjviq+mPWBK9Ox+ZUa07BzTsG9uiYT9Dy63Vhjy9EdKzqEmsVfYgBhXYOSXOp7xKUdC/wAT6RWdj/UHdUaX0nIcX0nIYZNxgu03GC//2Q==',
+    'dorian-mv': 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD//gAQTGF2YzYyLjI4LjEwMgD/2wBDAAgQEBMQExYWFhYWFhoYGhsbGxoaGhobGxsdHR0iIiIdHR0bGx0dICAiIiUmJSMjIiMmJigoKDAwLi44ODpFRVP/xAB2AAADAQEBAAAAAAAAAAAAAAAHBgUCAQMBAQEBAQAAAAAAAAAAAAAAAAACAQMQAAIBAwIBCAsBAAAAAAAAAAECAxEABAUxIWFBIxI0gXFyBhMyFKHBsZHRYlEzEQACAwEBAQEAAAAAAAAAAAAAAQIxEUEyEiH/wAARCAASACADASIAAhIAAxIA/9oADAMBAAIRAxEAPwCZqOD71FVR0iCq8o51/HLcLSdVjxoXjyC1E4x0FSf6n32rfrMcmCpXMMgB4cGFfhaO0crSFgtSxr4mtxYWXRa/C5LHlhLb0hAFUxiR+z/IKfrbLpWqDUS6FBG6jrUBqCu3IaixiNMyCoeQRxKTuzcB3IDS3PTHxMJmdpy7BeoOjKJQ0rTctsOJvGcZSb35WmndJdxEnI3vGIB65e+95HtXzE/2HgbpUFQl6EvTHifs0nlsc89kafs0nlsc89zDoh02XBLh/9k=',
+    'dorian-ep1': 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD//gAQTGF2YzYyLjI4LjEwMgD/2wBDAAgQEBMQExYWFhYWFhoYGhsbGxoaGhobGxsdHR0iIiIdHR0bGx0dICAiIiUmJSMjIiMmJigoKDAwLi44ODpFRVP/xABxAAADAQEBAAAAAAAAAAAAAAACAwUHCAQBAAMBAQEAAAAAAAAAAAAAAAACAwQBBRAAAQMCBAUFAQAAAAAAAAAAAQACAwQRIRJRMYEFMpFhIhNiUkFCEQEAAgIDAQEAAAAAAAAAAAAAAhEBIXExQkED/8AAEQgAEgAgAwEiAAISAAMSAP/aAAwDAQACEQMRAD8AyCnnfTyNkYbFp7+OK6Hkb7tPnH9xFw4tuuaQtop+dwU/LoGvGeQNdHkHxwF9AR+rz/1hco5a5YttvSOemaz+l21iqXL8ZH4bt34qLLIJLOGA0+vhHBXGnwyhwJude6Phq1Tsu05StFTj0pKcelMFPOeHfOeHnQFEhKYMYf/Z',
+    'hero-reel': 'data:image/jpeg;base64,/9j//gAQTGF2YzYyLjI4LjEwMgD/2wBDAAgQEBMQExYWFhYWFhoYGhsbGxoaGhobGxsdHR0iIiIdHR0bGx0dICAiIiUmJSMjIiMmJigoKDAwLi44ODpFRVP/xABlAAEBAQEAAAAAAAAAAAAAAAADBAUHAQEBAQEBAAAAAAAAAAAAAAAAAwECBBAAAgEDBAMBAQAAAAAAAAAAAQIAAxEhMVESIqEzcUGREQEBAQADAQAAAAAAAAAAAAAAARESQQJR/8AAEQgAEgAgAwEiAAIRAAMRAP/aAAwDAQACEQMRAD8A5dSptVY9gCANTrcnEOuhpKpOb8t94VMkNeUOOaqCRgnG95Ht6OVszE9BSVYy9eQuQQOq/u4mchKcktrkRiW8DxFcz1YISpdf7JBLF1mKAb2j5EaG3tHyK0H1/9k=',
+  };
+
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -74,10 +84,10 @@
     const a = chars(f.title[0]);
     const b = chars(f.title[1], (f.title[0].match(/&[a-z]+;|./g) || []).length + 1);
     return `
-    <section class="film" id="${f.id}" data-scene="film" data-film="${f.id}" style="--accent:${f.accent}">
+    <section class="film" id="${f.id}" data-scene="film" data-film="${f.id}" style="--accent:${f.accent};--lq:url(${LQIP[f.id]})">
       <div class="pin">
         <div class="film-frame">
-          <video class="film-video" src="/portfolio/media/${f.id}${LOOP}.mp4" poster="/portfolio/media/${f.id}-poster.jpg" muted playsinline preload="auto"></video>
+          <video class="film-video" src="/portfolio/media/${f.id}${LOOP}.mp4" poster="/portfolio/media/${f.id}-poster.jpg" muted playsinline preload="none"></video>
           <div class="film-shade"></div>
         </div>
         <h2 class="film-title" aria-label="${f.title.join(' ').replace(/&nbsp;/g, ' ')}">
@@ -252,23 +262,63 @@
     follow();
   }
 
-  /* ---------- player ---------- */
-  const dlg = $('[data-player]'), dv = $('video', dlg), cap = $('.player-cap', dlg);
+  /* ---------- player: the film settles out of its window into the player ---------- */
+  const dlg = $('[data-player]'), dv = $('video', dlg), cap = $('.player-cap', dlg), share = $('[data-share]', dlg);
   const big = () => Math.min(screen.width, screen.height) * devicePixelRatio >= 900 && !(navigator.connection && navigator.connection.saveData);
+  const settle = (from, back) => {
+    // from: the rect of the window on the page. The player video is fitted inside the screen,
+    // so start it scaled up to cover that window (the same crop you were looking at) and ease to fit.
+    const to = dv.getBoundingClientRect();
+    if (!from || !to.width || reduce) return Promise.resolve();
+    const s = Math.max(from.width / to.width, from.height / to.height);
+    const dx = (from.left + from.width / 2) - (to.left + to.width / 2), dy = (from.top + from.height / 2) - (to.top + to.height / 2);
+    const k = [{ transform: `translate(${dx}px,${dy}px) scale(${s})` }, { transform: 'none' }];
+    return dv.animate(back ? k.reverse() : k, { duration: back ? 420 : 720, easing: 'cubic-bezier(.2,.7,.1,1)', fill: back ? 'forwards' : 'none' }).finished;
+  };
+  let openFilm = null, fromRect = null;
+  const still = v => {
+    // the exact frame the scroll left on screen, so the hand-off has no jump
+    try {
+      if (!v || v.readyState < 2) return '';
+      const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight;
+      c.getContext('2d').drawImage(v, 0, 0); return c.toDataURL('image/jpeg', .85);
+    } catch (e) { return ''; }
+  };
+  const openPlayer = (f, frameEl) => {
+    openFilm = f;
+    fromRect = frameEl ? frameEl.getBoundingClientRect() : null;
+    dv.src = big() && f.hq ? f.hq : `/portfolio/media/${f.id}-${big() ? '1080' : '720'}.mp4`;
+    dv.poster = still(frameEl && $('video', frameEl)) || `/portfolio/media/${f.id}-poster.jpg`;
+    cap.innerHTML = `${f.n} &nbsp; ${f.title.join(' ')} &nbsp;/&nbsp; ${f.sub}`;
+    share.textContent = 'Copy link';
+    dlg.showModal();
+    requestAnimationFrame(() => dlg.classList.add('in'));
+    settle(fromRect).then(() => dv.play().catch(() => {}));
+  };
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-play]');
     if (!b) return;
     const f = FILMS.find(x => x.id === b.dataset.play);
-    dv.src = big() && f.hq ? f.hq : `/portfolio/media/${f.id}-${big() ? '1080' : '720'}.mp4`;
-    dv.poster = `/portfolio/media/${f.id}-poster.jpg`;
-    cap.innerHTML = `${f.n} &nbsp; ${f.title.join(' ')} &nbsp;/&nbsp; ${f.sub}`;
-    dlg.showModal();
-    dv.play().catch(() => {});
+    const sec = b.closest('.film');
+    openPlayer(f, sec && $('.film-frame', sec));
   });
-  const close = () => { dv.pause(); dv.removeAttribute('src'); dv.load(); dlg.close(); };
+  let closing = false;
+  const close = async () => {
+    if (closing || !dlg.open) return; closing = true;
+    dv.pause(); dlg.classList.remove('in');
+    await settle(fromRect, true).catch(() => {});
+    dv.getAnimations().forEach(a => a.cancel());
+    dv.removeAttribute('src'); dv.load(); dlg.close(); closing = false;
+  };
   $('[data-close]', dlg).addEventListener('click', close);
   dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
   dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+  // every film has its own link with a proper preview card: vnmsfx.com/film/<id>
+  share.addEventListener('click', () => {
+    const url = `${location.origin}/film/${openFilm.id}`;
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(
+      () => { share.textContent = 'Link copied'; }, () => { share.textContent = url; });
+  });
 
   /* ---------- claim: strike "8 weeks" as the line scrolls up the screen ---------- */
   const claim = $('[data-claim]');
@@ -341,10 +391,30 @@
       const on = picks.filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.pick);
       const what = on.length === picks.length ? 'the full campaign' : join(on);
       cta.innerHTML = (on.length ? `Book a call: ${what}` : 'Tell us what you need') + ' <span aria-hidden="true">&rarr;</span>';
-      cta.href = 'mailto:brandon@vnmsfx.com?subject=' + encodeURIComponent(on.length ? `Campaign call: ${what}` : 'Campaign call');
+      cta.dataset.notes = on.length ? `Interested in: ${what}` : '';
     };
     picks.forEach(b => b.addEventListener('click', () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); sync(); }));
   }
+
+  /* ---------- book a call: Cal.com opens on the page; falls back to cal.com in a new tab ---------- */
+  const CAL_LINK = 'vnmsfx/creative-call';
+  let calReady = false;
+  const loadCal = () => {
+    if (window.Cal) return;
+    (function (C, A, L) { const p = (a, ar) => a.q.push(ar), d = C.document; C.Cal = C.Cal || function () { const cal = C.Cal, ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; const sc = d.head.appendChild(d.createElement('script')); sc.src = A; sc.onload = () => { calReady = true; }; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }, ns = ar[1]; api.q = api.q || []; if (typeof ns === 'string') { cal.ns[ns] = cal.ns[ns] || api; p(cal.ns[ns], ar); p(cal, ['initNamespace', ns]); } else p(cal, ar); return; } p(cal, ar); }; })(window, 'https://app.cal.com/embed/embed.js', 'init');
+    Cal('init', 'vx', { origin: 'https://cal.com' });
+    Cal.ns.vx('ui', { theme: 'dark', layout: 'month_view', hideEventTypeDetails: false, cssVarsPerTheme: { dark: { 'cal-brand': '#c8f02c' } } });
+  };
+  // load it once the page has settled, so it never competes with the films
+  (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadCal, { timeout: 4000 });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-cal]');
+    if (!a || !calReady) return; // not loaded: the link opens cal.com in a new tab
+    e.preventDefault();
+    const config = { layout: 'month_view', theme: 'dark' };
+    if (a.dataset.notes) config.notes = a.dataset.notes;
+    Cal.ns.vx('modal', { calLink: CAL_LINK, config });
+  });
 
   /* ---------- go ---------- */
   measure();
@@ -352,16 +422,24 @@
   addEventListener('load', measure);
   new ResizeObserver(measure).observe(document.body);
   const films = $$('.film-video');
-  if (fine) {
-    // Safari will not seek a video that has never played; prime each one silently
-    films.forEach(v => { v.play().then(() => v.pause()).catch(() => {}); });
-  } else {
+  $('.hero-window').style.setProperty('--lq', `url(${LQIP['hero-reel']})`);
+  // each film starts downloading only when it is about a screen and a half away, nearest first,
+  // instead of all five loops (60+ MB at 1080p) racing the hero on page load
+  const near = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const v = e.target.__v; near.unobserve(e.target);
+    v.preload = 'auto'; v.load();
+    // Safari will not seek a video that has never played; prime it silently
+    if (fine) v.play().then(() => v.pause()).catch(() => {});
+  }), { rootMargin: '150% 0px' });
+  films.forEach(v => { v.closest('.film').__v = v; near.observe(v.closest('.film')); });
+  if (!fine) {
     // touch: each film loops while its chapter is on screen, pauses when it leaves
     const vio = new IntersectionObserver(es => es.forEach(e => {
       const v = e.target.__v;
       if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
     }), { rootMargin: '25% 0px' });
-    films.forEach(v => { v.loop = true; v.autoplay = true; v.closest('.film').__v = v; vio.observe(v.closest('.film')); });
+    films.forEach(v => { v.loop = true; v.autoplay = true; vio.observe(v.closest('.film')); });
   }
   // Low Power Mode blocks autoplay until the first touch; start whatever is on screen then
   const wake = () => {
