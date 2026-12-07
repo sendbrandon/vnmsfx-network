@@ -150,10 +150,10 @@
 
       if (reduce) return;
       // the window open is triggered, not scrubbed: one flick past the line plays the whole open
-      // hero: any scroll at all. films: as soon as the section's top is 55% down the screen, so it's open by the time it pins
+      // hero: any scroll at all. films: once the small window is in view, one scroll plays the whole grow
       const lead = y - sc.top;
-      const go = sc.type === 'hero' ? lead > 8 : lead > -H * .55;
-      const back = sc.type === 'hero' ? lead < 2 : lead < -H * .8;
+      const go = sc.type === 'hero' ? lead > 8 : lead > -H * .12;
+      const back = sc.type === 'hero' ? lead < 2 : lead < -H * .5;
       if (go) sc.want = 1; else if (back) sc.want = 0;
       sc.ov = clamp((sc.ov || 0) + (sc.want ? 1 : -1) * (dt * 16.667) / OPEN_MS);
       const o = easeIO(sc.ov);
