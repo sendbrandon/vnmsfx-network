@@ -76,6 +76,16 @@ video { display: block; }
 
 /* ---------- index ---------- */
 .index { position: relative; padding: 16vh var(--pad) 22vh; }
+/* CLAIM: giant, right under the hero; the strike through "8 weeks" draws as it scrolls in */
+.claim { padding: 16vh var(--pad) 14vh; --c: 0; }
+.claim-h { margin: 0; font-size: clamp(56px, 10.4vw, 210px); line-height: .88; letter-spacing: -.06em; font-weight: 500; }
+.claim-h span, .claim-h em { display: block; }
+.claim-b { color: var(--acid); letter-spacing: -.035em; font-size: 1.32em; line-height: .86; transform: translateX(calc((1 - var(--c)) * -4vw)); }
+.claim-old { position: relative; display: inline-block !important; color: color-mix(in srgb, var(--bone) calc(100% - var(--c) * 62%), transparent); }
+.claim-old::after { content: ''; position: absolute; left: -.02em; right: -.04em; top: 54%; height: .075em; background: var(--acid); transform-origin: 0 50%; transform: scaleX(var(--c)); }
+.claim-link { display: inline-block; margin-top: 6vh; font-size: clamp(18px, 1.6vw, 28px); letter-spacing: -.02em; border-bottom: 1px solid currentColor; padding-bottom: 3px; transition: color .3s; }
+.claim-link:hover { color: var(--acid); }
+
 /* BRANDS: a lit credit table right under the hero; the cursor is the key light */
 .brands { position: relative; padding: 28px var(--pad) 0; --s: 1.7; }
 @media (min-width: 1280px) { .brands { --s: 2.2; } }
@@ -299,6 +309,8 @@ video { display: block; }
   .suite-time { margin-top: 2vh; }
   .suite-cta { margin-top: 2.4vh; font-size: 20px; }
   .suite-stage { height: 100%; min-height: 0; }
+  .claim { padding: 12vh var(--pad) 10vh; }
+  .claim-h { font-size: 15vw; }
   .lead { grid-template-columns: 1fr; padding: 14vh var(--pad) 12vh; }
   .lead-h { font-size: 12vw; }
   .lead-cols { grid-column: 1; grid-template-columns: 1fr; gap: 22px; margin-top: 5vh; }

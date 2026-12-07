@@ -257,6 +257,13 @@
   dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
   dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
 
+  /* ---------- claim: strike "8 weeks" as the line scrolls up the screen ---------- */
+  const claim = $('[data-claim]');
+  if (claim) {
+    const cupd = () => { const r = claim.getBoundingClientRect(); claim.style.setProperty('--c', reduce ? 1 : ease(map(r.top, innerHeight * .75, innerHeight * .15)).toFixed(3)); };
+    addEventListener('scroll', cupd, { passive: true }); addEventListener('resize', cupd); cupd();
+  }
+
   /* ---------- campaign suite: scroll picks the deliverable, its media plays ---------- */
   const suite = $('[data-suite]');
   if (suite) {
