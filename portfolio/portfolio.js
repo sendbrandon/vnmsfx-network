@@ -203,12 +203,11 @@
         const c = li.getBoundingClientRect(), d = Math.abs(e.clientX - (c.left + c.width / 2));
         const p = Math.max(0, 1 - d / (c.width * 1.6));
         li.style.setProperty('--p', p.toFixed(3));
-        li.classList.toggle('on', e.clientX >= c.left && e.clientX < c.right);
       });
     });
     brow.addEventListener('pointerleave', () => {
       brow.style.setProperty('--mx', '-999px');
-      lis.forEach(li => { li.style.removeProperty('--p'); li.classList.remove('on'); });
+      lis.forEach(li => li.style.removeProperty('--p'));
     });
   }
   $$('[data-reveal], .index-list li, .brands').forEach(el => { const w = el.hasAttribute('data-reveal') ? el.parentElement : el; w.__reveal = el; io.observe(w); });
