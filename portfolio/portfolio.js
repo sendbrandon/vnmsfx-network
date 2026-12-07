@@ -191,8 +191,21 @@
   // watch the parent: a target hidden by its own clip-path is never reported as visible
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.__reveal.classList.add('in')), { threshold: 0.2 });
   $$('.brands-row li').forEach((li, i) => li.style.setProperty('--i', i));
-  // brands: each logo brightens with the cursor's distance, a soft key light follows it
+  // brands: one line that drifts sideways (a copy follows so the loop never gaps); pauses under the cursor
   const brow = $('[data-brands]');
+  if (brow && !reduce) {
+    const orig = [...brow.children];
+    orig.forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('img').alt = ''; brow.append(c); });
+    const measure = () => {
+      const set = brow.children[orig.length].offsetLeft - orig[0].offsetLeft;
+      brow.style.setProperty('--set', set + 'px');
+      brow.style.setProperty('--dur', Math.round(set / 45) + 's');
+    };
+    brow.classList.add('drift');
+    Promise.all(orig.map(li => li.querySelector('img').decode().catch(() => {}))).then(measure);
+    addEventListener('resize', measure);
+  }
+  // each logo brightens with the cursor's distance, a soft key light follows it
   if (brow && fine && !reduce) {
     const lis = [...brow.children];
     brow.addEventListener('pointermove', e => {
