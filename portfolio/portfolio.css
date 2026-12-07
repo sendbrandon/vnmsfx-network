@@ -70,6 +70,8 @@ video { display: block; }
   opacity: calc(.8 + var(--q) * .2); transform: translateY(calc((1 - var(--q)) * 24px));
 }
 .hero-sub strong { color: var(--bone); font-weight: 500; display: block; margin-bottom: .25em; }
+.hero-partner { display: block; margin-top: 1.1em; font-size: clamp(11px, .78vw, 14px); line-height: 1.5; letter-spacing: .06em; color: var(--bone); max-width: 44ch; }
+.hero-partner i { font-style: normal; color: var(--acid); padding: 0 .35em; }
 .hero-cue { position: absolute; right: var(--pad); bottom: calc(var(--pad) + 8px); margin: 0; opacity: calc(1 - var(--q)); }
 .hero-cue span { display: inline-block; animation: cue 1.6s ease-in-out infinite; }
 @keyframes cue { 50% { transform: translateY(5px); } }

@@ -42,6 +42,7 @@
   const map = (v, a, b) => clamp((v - a) / (b - a));
   const ease = t => 1 - Math.pow(1 - t, 3);
   const easeIO = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const OPEN_MS = 1100; // how long a video window takes to open once triggered
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   // 1080p loops wherever the frame is shown big enough to need them
@@ -148,13 +149,16 @@
       const st = sc.el.style;
 
       if (reduce) return;
+      // the window open is triggered, not scrubbed: one flick past the line plays the whole open
+      const thr = sc.type === 'hero' ? .02 : .07;
+      if (target > thr) sc.want = 1; else if (target < thr * .5) sc.want = 0;
+      sc.ov = clamp((sc.ov || 0) + (sc.want ? 1 : -1) * (dt * 16.667) / OPEN_MS);
+      const o = easeIO(sc.ov);
       if (sc.type === 'hero') {
-        const o = easeIO(map(p, 0, .75));
         st.setProperty('--o', o.toFixed(4));
-        st.setProperty('--q', ease(map(p, .7, 1)).toFixed(4));
+        st.setProperty('--q', ease(map(p, .2, .55)).toFixed(4));
       } else {
         const a = ease(map(p, 0, .14));
-        const o = easeIO(map(p, .1, .46));
         const m = ease(map(p, .56, .74));
         const x = map(p, .92, 1);
         st.setProperty('--a', a.toFixed(4));
