@@ -191,13 +191,25 @@
   // watch the parent: a target hidden by its own clip-path is never reported as visible
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.__reveal.classList.add('in')), { threshold: 0.2 });
   $$('.brands-row li').forEach((li, i) => li.style.setProperty('--i', i));
-  // phones: the row is wider than the screen, so it drifts (a copy follows so the loop never gaps)
-  const row = $('.brands-row');
-  if (row && matchMedia('(max-width: 760px)').matches && !reduce) {
-    const set = [...row.children];
-    set.forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('img').alt = ''; row.append(c); });
-    const measure = () => { row.style.setProperty('--set', (row.children[set.length].offsetLeft - set[0].offsetLeft) + 'px'); row.classList.add('drift'); };
-    Promise.all(set.map(li => li.querySelector('img').decode().catch(() => {}))).then(measure);
+  // brands: each logo brightens with the cursor's distance, a soft key light follows it
+  const brow = $('[data-brands]');
+  if (brow && fine && !reduce) {
+    const lis = [...brow.children];
+    brow.addEventListener('pointermove', e => {
+      const r = brow.getBoundingClientRect();
+      brow.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      brow.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      lis.forEach(li => {
+        const c = li.getBoundingClientRect(), d = Math.abs(e.clientX - (c.left + c.width / 2));
+        const p = Math.max(0, 1 - d / (c.width * 1.6));
+        li.style.setProperty('--p', p.toFixed(3));
+        li.classList.toggle('on', e.clientX >= c.left && e.clientX < c.right);
+      });
+    });
+    brow.addEventListener('pointerleave', () => {
+      brow.style.setProperty('--mx', '-999px');
+      lis.forEach(li => { li.style.removeProperty('--p'); li.classList.remove('on'); });
+    });
   }
   $$('[data-reveal], .index-list li, .brands').forEach(el => { const w = el.hasAttribute('data-reveal') ? el.parentElement : el; w.__reveal = el; io.observe(w); });
 
