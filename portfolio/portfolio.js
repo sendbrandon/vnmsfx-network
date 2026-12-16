@@ -1,16 +1,16 @@
 /* VNMSFX portfolio. No dependencies, no scroll-jacking: every film plays in one click. */
 (() => {
-  // layout: feature = full width, wide = 8 of 12 columns, tall = 4 columns over two rows (vertical films)
+  // layout: feature = full width, wide = 8 of 12 columns, tall = 4 columns over two rows (vertical films), third = 4 columns
   const FILMS = [
     {
-      id: 'laundromat', n: '01', title: 'Dry Clean Only', layout: 'feature',
-      kind: 'High-fashion film', runtime: '0:19', label: 'No dialogue',
-      logline: 'After hours in a laundromat. One coin rolls across the tiles, and two strangers in silver shades refuse to look&nbsp;first.',
+      id: 'lane', n: '01', title: 'The Lane', layout: 'feature',
+      kind: 'Surreal fashion film', runtime: '0:19', label: '4:3, film finish',
+      logline: 'One black coat, one crosswalk in Times Square. Mid-stride the city slips: a grocery aisle, a glacier, a forest floor, then back to the yellow&nbsp;cabs.',
     },
     {
-      id: 'ungooglable', n: '02', title: 'Being Un-Googlable Is the New Yacht', layout: 'wide',
-      kind: 'Cultural spot', runtime: '0:37', label: 'VNMSFX Originals',
-      logline: 'One mint-tiled office, two sharp mouths, and an argument about who&rsquo;s really rich: the one you can Google, or the one you&nbsp;can&rsquo;t.',
+      id: 'laundromat', n: '02', title: 'Dry Clean Only', layout: 'wide',
+      kind: 'High-fashion film', runtime: '0:19', label: 'No dialogue',
+      logline: 'After hours in a laundromat. One coin rolls across the tiles, and two strangers in silver shades refuse to look&nbsp;first.',
     },
     {
       id: 'shallow', n: '03', title: 'SHALLOW', layout: 'tall', vertical: true,
@@ -18,29 +18,34 @@
       logline: 'A drink called SHALLOW. Lightly sparkling, zero depth. Poolside, cut to the&nbsp;beat.',
     },
     {
-      id: 'golden-hour', n: '04', title: 'Golden Hour', layout: 'wide',
+      id: 'ungooglable', n: '04', title: 'Being Un-Googlable Is the New Yacht', layout: 'wide',
+      kind: 'Cultural spot', runtime: '0:37', label: 'VNMSFX Originals',
+      logline: 'One mint-tiled office, two sharp mouths, and an argument about who&rsquo;s really rich: the one you can Google, or the one you&nbsp;can&rsquo;t.',
+    },
+    {
+      id: 'golden-hour', n: '05', title: 'Golden Hour', layout: 'half',
       kind: 'Spec ad for FLORA', runtime: '1:14', label: 'Stylised 3D',
       logline: '4:51 PM on a desert road. A director who can&rsquo;t say no wrecks a car shoot one client note at a&nbsp;time.',
     },
     {
-      id: 'gta6', n: '05', title: '0.4 Miles: Countdown to GTA&nbsp;6', layout: 'half',
+      id: 'gta6', n: '06', title: '0.4 Miles: Countdown to GTA&nbsp;6', layout: 'half',
       kind: 'Comedy short', runtime: '0:48', label: 'Made in 27 hours',
       logline: 'Midnight, launch night. A delivery driver skips the last stop and drives off with a kid&rsquo;s PS5. Three friends on scooters and a pit bull chase him&nbsp;down.',
     },
     {
-      id: 'war-chimps', n: '06', title: 'War Chimps: GOMBE', layout: 'half',
+      id: 'war-chimps', n: '07', title: 'War Chimps: GOMBE', layout: 'third',
       kind: 'Series trailer', runtime: '0:53', label: 'VNMSFX Originals',
       // full-quality cut lives in Vercel Blob when set; empty = the 1080p file in /portfolio/media
       hq: '',
       logline: 'Forty years of hunting come down to one chimp general and the red storm crossing&nbsp;Mars.',
     },
     {
-      id: 'dorian-mv', n: '07', title: 'Dorian: the music video', layout: 'half',
+      id: 'dorian-mv', n: '08', title: 'Dorian: the music video', layout: 'third',
       kind: 'Music video', runtime: '1:10', label: 'Made in one day',
       logline: 'Dorian re-books his prom and shoots it like an expensive rap video. He never takes the mask&nbsp;off.',
     },
     {
-      id: 'dorian-ep1', n: '08', title: 'Dorian, Ep.&nbsp;1', layout: 'half',
+      id: 'dorian-ep1', n: '09', title: 'Dorian, Ep.&nbsp;1', layout: 'third',
       kind: 'Comedy short', runtime: '1:04', label: 'Deadpan, played straight',
       logline: 'His mask is knotted from his girlfriend&rsquo;s $400 hair extensions. Her mother tied the&nbsp;knots.',
     },
