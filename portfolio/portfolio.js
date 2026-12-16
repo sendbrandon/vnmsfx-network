@@ -106,10 +106,13 @@
       const f = FILMS.find(x => x.id === v.dataset.loop);
       v.src = media(f.id, (f.layout === 'feature' || (f.vertical && HD) ? LOOP : '-loop') + '.mp4');
       v.addEventListener('playing', () => v.classList.add('on'), { once: true });
+      // landed straight on this card (share link, fast flick): the visible check already fired before src existed
+      if (v.dataset.vis) v.play().catch(() => {});
     }), { rootMargin: '60% 0px' });
     const vis = new IntersectionObserver(es => es.forEach(e => {
       const v = e.target;
-      if (e.isIntersecting) v.play().catch(() => {}); else if (!v.paused) v.pause();
+      if (e.isIntersecting) v.dataset.vis = '1'; else delete v.dataset.vis;
+      if (e.isIntersecting) { if (v.src) v.play().catch(() => {}); } else if (!v.paused) v.pause();
     }), { threshold: .35 });
     loops.forEach(v => { near.observe(v); vis.observe(v); });
   }
