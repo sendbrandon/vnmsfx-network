@@ -254,6 +254,8 @@ video { display: block; }
   .bar-right { justify-self: end; }
   .steps { grid-template-columns: 1fr 1fr; }
   .film-wide, .film-tall, .film-third { grid-column: span 6; grid-row: auto; }
+  /* odd film count at two-up: the last card takes the full row instead of leaving a hole */
+  .film-third:last-child:nth-child(even) { grid-column: 1 / -1; }
   .film-tall .film-frame { aspect-ratio: 16 / 9; flex: none; }
   .film { min-width: 0; }
   .film-info { grid-template-columns: minmax(0, 1fr); }
