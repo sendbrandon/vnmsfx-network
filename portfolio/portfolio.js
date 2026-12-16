@@ -28,9 +28,9 @@
       logline: 'One mint-tiled office, two sharp mouths, and an argument about who&rsquo;s really rich: the one you can Google, or the one you&nbsp;can&rsquo;t.',
     },
     {
-      id: 'golden-hour', n: '06', title: 'Golden Hour', layout: 'third',
-      kind: 'Spec ad for FLORA', runtime: '1:14', label: 'Stylised 3D',
-      logline: '4:51 PM on a desert road. A director who can&rsquo;t say no wrecks a car shoot one client note at a&nbsp;time.',
+      id: 'bank-heist', n: '06', title: 'Bank Heist', layout: 'third',
+      kind: 'Brand film', runtime: '0:31', label: '35mm look',
+      logline: '&ldquo;Checking or savings?&rdquo; Three women in VNMSFX jackets hold up a bank, then stop mid-robbery to argue about suede. The only witness statement: spell the logo on the&nbsp;back.',
     },
     {
       id: 'gta6', n: '07', title: '0.4 Miles: Countdown to GTA&nbsp;6', layout: 'third',
@@ -38,19 +38,24 @@
       logline: 'Midnight, launch night. A delivery driver skips the last stop and drives off with a kid&rsquo;s PS5. Three friends on scooters and a pit bull chase him&nbsp;down.',
     },
     {
-      id: 'war-chimps', n: '08', title: 'War Chimps: GOMBE', layout: 'third',
+      id: 'brush-first', n: '08', title: 'Brush First', layout: 'tall', vertical: true,
+      kind: 'Animated short', runtime: '0:28', label: '9:16',
+      logline: 'A villain&rsquo;s lair, a crew on the couch, and two fighters going to war over one golden toothbrush. Somebody in this room needs it&nbsp;badly.',
+    },
+    {
+      id: 'war-chimps', n: '09', title: 'War Chimps: GOMBE', layout: 'wide',
       kind: 'Series trailer', runtime: '0:53', label: 'VNMSFX Originals',
       // full-quality cut lives in Vercel Blob when set; empty = the 1080p file in /portfolio/media
       hq: '',
       logline: 'Forty years of hunting come down to one chimp general and the red storm crossing&nbsp;Mars.',
     },
     {
-      id: 'dorian-mv', n: '09', title: 'Dorian: the music video', layout: 'third',
+      id: 'dorian-mv', n: '10', title: 'Dorian: the music video', layout: 'third',
       kind: 'Music video', runtime: '1:10', label: 'Made in one day',
       logline: 'Dorian re-books his prom and shoots it like an expensive rap video. He never takes the mask&nbsp;off.',
     },
     {
-      id: 'dorian-ep1', n: '10', title: 'Dorian, Ep.&nbsp;1', layout: 'third',
+      id: 'dorian-ep1', n: '11', title: 'Dorian, Ep.&nbsp;1', layout: 'third',
       kind: 'Comedy short', runtime: '1:04', label: 'Deadpan, played straight',
       logline: 'His mask is knotted from his girlfriend&rsquo;s $400 hair extensions. Her mother tied the&nbsp;knots.',
     },
