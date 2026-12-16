@@ -305,3 +305,19 @@ video { display: block; }
   .brands-row.drift li { animation: none; }
   * { transition-duration: .01ms !important; }
 }
+
+/* ---------- brief v2 additions ---------- */
+.hero-h2 { display: block; color: var(--bone); }
+.suite-t small { display: block; margin-top: 5px; font-size: clamp(13px, .95vw, 15px); font-weight: 400; letter-spacing: -.005em; color: var(--dim); line-height: 1.3; }
+.suite-pick[aria-pressed="true"] small { color: var(--soft); }
+.lab-cards { grid-column: 2; list-style: none; margin: 5vh 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 1.6vw, 26px); max-width: 980px; }
+.lab-cards li { border: 1px solid var(--line); border-radius: 4px; padding: clamp(20px, 2vw, 30px); }
+.lab-k { margin: 0; color: var(--acid); }
+.lab-tag { margin: 8px 0 0; color: var(--dim); }
+.lab-cards p:last-child { margin: 16px 0 0; font-size: clamp(15px, 1.1vw, 18px); line-height: 1.38; color: var(--soft); letter-spacing: -.01em; }
+.foot-social { display: flex; gap: 20px; }
+.foot-social a { transition: color .2s; }
+.foot-social a:hover { color: var(--bone); }
+@media (max-width: 760px) {
+  .lab-cards { grid-column: 1; grid-template-columns: 1fr; margin-top: 4vh; }
+}

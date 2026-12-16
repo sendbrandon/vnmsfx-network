@@ -3,14 +3,14 @@
   // layout: feature = full width, wide = 8 of 12 columns, tall = 4 columns over two rows (vertical films)
   const FILMS = [
     {
-      id: 'ungooglable', n: '01', title: 'Being Un-Googlable Is the New Yacht', layout: 'feature',
-      kind: 'Cultural spot', runtime: '0:37', label: 'VNMSFX Originals',
-      logline: 'One mint-tiled office, two sharp mouths, and an argument about who&rsquo;s really rich: the one you can Google, or the one you&nbsp;can&rsquo;t.',
+      id: 'laundromat', n: '01', title: 'Dry Clean Only', layout: 'feature',
+      kind: 'High-fashion film', runtime: '0:19', label: 'No dialogue',
+      logline: 'After hours in a laundromat. One coin rolls across the tiles, and two strangers in silver shades refuse to look&nbsp;first.',
     },
     {
-      id: 'laundromat', n: '02', title: 'Dry Clean Only', layout: 'wide',
-      kind: 'Fashion film', runtime: '0:19', label: 'No dialogue',
-      logline: 'After hours in a laundromat. One coin rolls across the tiles, and two strangers in silver shades refuse to look&nbsp;first.',
+      id: 'ungooglable', n: '02', title: 'Being Un-Googlable Is the New Yacht', layout: 'wide',
+      kind: 'Cultural spot', runtime: '0:37', label: 'VNMSFX Originals',
+      logline: 'One mint-tiled office, two sharp mouths, and an argument about who&rsquo;s really rich: the one you can Google, or the one you&nbsp;can&rsquo;t.',
     },
     {
       id: 'shallow', n: '03', title: 'SHALLOW', layout: 'tall', vertical: true,
