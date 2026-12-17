@@ -2,12 +2,6 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "framework": null,
-  "crons": [
-    {
-      "path": "/api/send-drop",
-      "schedule": "0 16 * * *"
-    }
-  ],
   "rewrites": [
     {
       "source": "/api/saints-merch",
@@ -20,18 +14,133 @@
   ],
   "redirects": [
     {
-      "source": "/tv",
+      "source": "/studio",
       "destination": "/",
-      "permanent": false
+      "permanent": true
     },
     {
-      "source": "/saints-clips/depot-gate",
-      "destination": "/saints-watch?video=depot-gate",
-      "permanent": false
+      "source": "/tv",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/operations",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/systems",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ai-visibility-audit",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/leak-check",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sample-audit",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/how-it-connects",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/security",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/book-teardown",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/booking-confirmed",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/product-visuals",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/workshops",
+      "destination": "/",
+      "permanent": true
     },
     {
       "source": "/creative-sprint",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/drops",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/almano",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/studio/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tv/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/workshops/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sprint/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/drops/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/almano/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/3D/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tornado",
+      "destination": "/#tornado",
+      "permanent": true
+    },
+    {
+      "source": "/tornado/:path*",
+      "destination": "/#tornado",
+      "permanent": true
+    },
+    {
+      "source": "/saints-clips/depot-gate",
+      "destination": "/saints-watch?video=depot-gate",
       "permanent": false
     },
     {
@@ -56,17 +165,17 @@
     },
     {
       "source": "/li-sprint",
-      "destination": "/creative-sprint?utm_source=linkedin&utm_medium=dm&utm_campaign=sprint",
+      "destination": "/?utm_source=linkedin&utm_medium=dm&utm_campaign=sprint",
       "permanent": false
     },
     {
       "source": "/x-sprint",
-      "destination": "/creative-sprint?utm_source=x&utm_medium=dm&utm_campaign=sprint",
+      "destination": "/?utm_source=x&utm_medium=dm&utm_campaign=sprint",
       "permanent": false
     },
     {
       "source": "/mail-sprint",
-      "destination": "/creative-sprint?utm_source=email&utm_medium=pitch&utm_campaign=sprint",
+      "destination": "/?utm_source=email&utm_medium=pitch&utm_campaign=sprint",
       "permanent": false
     },
     {
@@ -98,17 +207,17 @@
     },
     {
       "source": "/case-studies/all-american-brad",
-      "destination": "/studio",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/case-studies/dreamina-ai",
-      "destination": "/studio",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/case-studies/:slug*",
-      "destination": "/studio",
+      "destination": "/",
       "permanent": true
     }
   ],
