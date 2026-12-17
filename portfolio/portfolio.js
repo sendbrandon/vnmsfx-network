@@ -84,9 +84,9 @@
   ];
   const GROUP = { 'rap-santa': 'films', 'war-chimps': 'films', tornado: 'films', gta6: 'films', 'brush-first': 'films', 'dorian-mv': 'films', 'dorian-ep1': 'series' };
   FILMS.forEach(f => { f.group = GROUP[f.id] || f.group; });
-  // each tab packs into full 12-column rows: tall + wide + third + third, or wide + third
+  // each tab packs into full 12-column rows: tall + wide + wide, tall + wide + third + third, or one feature
   const TABS = {
-    all: 'easter:tall saints:wide tornado:third golden-hour:third shallow:tall bank-heist:wide laundromat:third lane:third rap-santa:tall dorian-ep1:wide gta6:third war-chimps:third brush-first:tall chimp-lab:wide dorian-mv:wide',
+    all: 'easter:tall dorian-mv:wide golden-hour:wide shallow:tall bank-heist:wide chimp-lab:wide brush-first:tall war-chimps:wide laundromat:third lane:third rap-santa:tall dorian-ep1:wide gta6:third tornado:third saints:feature',
     ads: 'easter:tall bank-heist:wide golden-hour:third laundromat:third shallow:tall chimp-lab:wide lane:wide',
     films: 'rap-santa:tall war-chimps:wide tornado:third gta6:third dorian-mv:wide brush-first:third',
     series: 'saints:feature dorian-ep1:feature',
