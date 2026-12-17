@@ -1,48 +1,64 @@
 # VNMSFX
 
-> VNMSFX is a director-led AI commercial studio in New York, led by creative technologist Brandon Adams. It makes cinema-grade AI commercials and cultural spots for brand teams, AI companies and small businesses, delivered in about 10 days instead of the 8 weeks of a traditional shoot. Every frame is generated on frontier AI models; every cut, mix and grade is directed by hand so the work never reads as generated.
+> Most AI ads get roasted. VNMSFX makes the ones that don't. VNMSFX is an AI commercial studio in New York led by Brandon Adams, a creative technologist and director who makes commercials, films and series with AI. He writes, directs, cuts, grades and mixes every piece himself, and delivers a full campaign in about 10 days instead of the 8 weeks and $150K+ of a traditional shoot.
 
-## What VNMSFX makes
-- Hero launch and cultural spots: one 30–60 second flagship film, social cutdowns and key art. Concept to finished master in 10 days. For consumer brands, startups and product launches.
-- Recurring cultural series: 3–4 original character-driven episodes a month, built for retention, replies and brand taste. For growth teams tired of disposable UGC.
-- AI lab advisory, pre-release testing and launch films: pre-release workflow testing (Dreamina Octo Canvas, FLORA Ivy), launch films, craft teardowns and confidential white-label direction. For AI companies, creative tool startups and agency innovation leads.
-- Agency and ECD partner: pitch films, sizzle reels and confidential white-label commercial direction, for when the concept is bigger than the client's production budget. For ECDs and creative agencies.
+## The problem VNMSFX solves
+Audiences spot cheap AI in about a second, and the comments don't forget. Brands are stuck choosing between a two-month shoot and an AI ad that embarrasses them. VNMSFX's view: AI isn't why AI ads look bad. Nobody directing them is.
 
-## The campaign suite
-A full campaign in about 10 days: a hero spot (15–60 s), paid social and feed cutdowns (16:9, 4:5, 9:16) with platform-native pacing and subtitles, film-graded key art and campaign stills, and sound design, Foley and a licensed score mixed for phones and headphones.
+## Proof
+- A New York chocolate brand got a 3× return on ad spend from one Easter spot made by VNMSFX: https://vnmsfx.com/film/easter
+- The AI labs bring Brandon in before their tools launch. He is a Claude partner and a creative partner to ByteDance's Dreamina, FLORA and Kling AI.
+- Saints of Bad Luck is a crime series made entirely with AI by VNMSFX. Episode 1 is free: https://vnmsfx.com/saints-of-bad-luck
 
-## How the work is made
-- Physical blocking and real props: floor plans, locked lenses and photographed prop sheets so continuity holds between cuts.
-- Voice and subtext direction: distinct voice casting and reaction timing.
-- Film finishing: midtone softening, halation, a print curve and film grain.
-- Room sound and score: distance-matched reverb, custom Foley and licensed music.
-One creative director owns every frame, from the first line of script to the final grade.
+## How teams hire VNMSFX
+- Launch and hero commercials, for VPs of Marketing and brand leads: one 30–60 second flagship spot, social cutdowns and key art in 10 days, for a product drop, rebrand or campaign moment.
+- Monthly brand series, for brand and growth teams tired of disposable UGC: 3–4 original, character-driven spots a month that people watch, quote and argue about.
+- Agency and ECD partner, for ECDs and creative agencies: pitch films, sizzle reels or confidential white-label commercial direction when the concept is bigger than the client's production budget.
+- AI lab advisory and launch films, for AI companies and creative-tool teams: pre-release stress-testing, workflow feedback (Dreamina Octo Canvas, FLORA Ivy) and launch films that show what the product can do in a director's hands.
 
-## Labs
-Claude partner, and creative partner to ByteDance's Dreamina, FLORA and Kling AI. Brandon tested Dreamina's Octo Canvas with the Dreamina team before launch, and worked with FLORA on Ivy before release.
+## What a campaign includes
+- A hero commercial or launch film, 15–60 seconds.
+- Social cutdowns and alternate hooks in 16:9, 4:5 and 9:16, re-cut and subtitled for LinkedIn, Instagram, TikTok, X and paid spend.
+- Campaign stills and key art from the same world.
+- Sound design, Foley and licensed music, mixed for phone speakers and headphones.
 
-## Selected films
-- SHALLOW (spec spot, 9:16): https://vnmsfx.com/film/shallow
+## Why the work doesn't look like AI
+- Real directing: every shot is blocked like a real set, with floor plans, locked lenses and real product references, so continuity holds from cut to cut.
+- Writing and pacing: real voices, dialogue written the way people talk, and cuts timed for pauses and tension.
+- A film finish instead of the glossy AI look: halation, a print grade and real 35mm grain.
+- Sound built from scratch: room tone, Foley and licensed music.
+One director, no hand-offs: the person who pitches the work is the person who makes it.
+
+## Work
+Ads and brand films:
+- Easter, in one spot (paid social, 3× return on ad spend): https://vnmsfx.com/film/easter
+- SHALLOW (spec spot): https://vnmsfx.com/film/shallow
 - Bank Heist (brand film): https://vnmsfx.com/film/bank-heist
 - Golden Hour (spec ad for FLORA): https://vnmsfx.com/film/golden-hour
-- Dry Clean Only (high-fashion film): https://vnmsfx.com/film/laundromat
+- Dry Clean Only (fashion film): https://vnmsfx.com/film/laundromat
 - Chimp Alignment Lab (satirical short): https://vnmsfx.com/film/chimp-lab
 - The Lane (surreal fashion film): https://vnmsfx.com/film/lane
 
-## VNMSFX Originals
+Films and music videos:
+- Dorian: the music video: https://vnmsfx.com/film/dorian-mv
 - Rap Santa: https://vnmsfx.com/film/rap-santa
 - War Chimps: GOMBE: https://vnmsfx.com/film/war-chimps
 - Tornado: https://vnmsfx.com/film/tornado
 - 0.4 Miles: Countdown to GTA 6: https://vnmsfx.com/film/gta6
 - Brush First: https://vnmsfx.com/film/brush-first
-- Dorian: the music video: https://vnmsfx.com/film/dorian-mv
+
+Series:
+- Saints of Bad Luck: https://vnmsfx.com/saints-of-bad-luck
 - Dorian, Ep. 1: https://vnmsfx.com/film/dorian-ep1
 
 ## Contact
-- Book a free 30-minute creative call with Brandon: https://cal.com/vnmsfx/creative-call
+- Book a 30-minute call with Brandon. Bring a launch, a rough brief, or an idea that seemed too expensive to shoot: https://cal.com/vnmsfx/creative-call
 - Email: brandon@vnmsfx.com
 - LinkedIn: https://www.linkedin.com/in/brandonalexanderadams/
 - Instagram: https://www.instagram.com/vnmsfx.co/
 
 ## Pages
-- https://vnmsfx.com/ — the work, the process, how teams hire VNMSFX and how to book
+- https://vnmsfx.com/ — the work, why most AI ads fail, how teams hire VNMSFX, and how to book
+- https://vnmsfx.com/saints-of-bad-luck — Saints of Bad Luck, the original series
+- https://vnmsfx.com/privacy — privacy policy
+- https://vnmsfx.com/terms — terms
