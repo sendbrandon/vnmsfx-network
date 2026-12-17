@@ -43,19 +43,24 @@
       logline: 'Midnight, launch night. A delivery driver skips the last stop and drives off with a kid&rsquo;s PS5. Three friends on scooters and a pit bull chase him&nbsp;down.',
     },
     {
-      id: 'war-chimps', n: '09', title: 'War Chimps: GOMBE', layout: 'third',
+      id: 'rap-santa', n: '09', title: 'Rap Santa', layout: 'tall', vertical: true,
+      kind: 'Comedy music video', runtime: '1:07', label: '9:16, 35mm look',
+      logline: '&ldquo;I came up in the trenches. North Pole, no heat.&rdquo; Ten million roofs, stale cookies, skim milk. Santa sits down for the interview, then takes the reindeer to the&nbsp;Bronx.',
+    },
+    {
+      id: 'war-chimps', n: '10', title: 'War Chimps: GOMBE', layout: 'third',
       kind: 'Series trailer', runtime: '0:53', label: 'VNMSFX Originals',
       // full-quality cut lives in Vercel Blob when set; empty = the 1080p file in /portfolio/media
       hq: '',
       logline: 'Forty years of hunting come down to one chimp general and the red storm crossing&nbsp;Mars.',
     },
     {
-      id: 'dorian-mv', n: '10', title: 'Dorian: the music video', layout: 'third',
+      id: 'dorian-mv', n: '11', title: 'Dorian: the music video', layout: 'third',
       kind: 'Music video', runtime: '1:10', label: 'Made in one day',
       logline: 'Dorian re-books his prom and shoots it like an expensive rap video. He never takes the mask&nbsp;off.',
     },
     {
-      id: 'dorian-ep1', n: '11', title: 'Dorian, Ep.&nbsp;1', layout: 'third',
+      id: 'dorian-ep1', n: '12', title: 'Dorian, Ep.&nbsp;1', layout: 'wide',
       kind: 'Comedy short', runtime: '1:04', label: 'Deadpan, played straight',
       logline: 'His mask is knotted from his girlfriend&rsquo;s $400 hair extensions. Her mother tied the&nbsp;knots.',
     },
