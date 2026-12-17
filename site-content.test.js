@@ -33,11 +33,13 @@ test('llms.txt and the sitemap describe only the current studio', () => {
 
 test('every film on the homepage has media and a share page', () => {
   const js = read('portfolio/portfolio.js');
-  const ids = [...js.matchAll(/id: '([a-z0-9-]+)', n: '\d{2}'/g)].map(m => m[1]);
-  assert.ok(ids.length >= 13);
-  for (const id of ids) {
-    assert.ok(exists(`film/${id}.html`), `film/${id}.html`);
-    for (const s of ['-1080.mp4', '-720.mp4', '-loop.mp4', '-loop-1080.mp4', '-poster.jpg'])
+  const films = [...js.matchAll(/id: '([a-z0-9-]+)', n: '\d{2}'([^\n]*)/g)];
+  assert.ok(films.length >= 13);
+  for (const [, id, rest] of films) {
+    // a card with href (Saints) links to its own show page: it needs only its loop and poster
+    const linked = rest.includes('href:');
+    if (!linked) assert.ok(exists(`film/${id}.html`), `film/${id}.html`);
+    for (const s of linked ? ['-loop.mp4', '-loop-1080.mp4', '-poster.jpg'] : ['-1080.mp4', '-720.mp4', '-loop.mp4', '-loop-1080.mp4', '-poster.jpg'])
       assert.ok(exists(`portfolio/media/${id}${s}`), `${id}${s}`);
   }
 });
