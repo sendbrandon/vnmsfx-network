@@ -1,8 +1,14 @@
 /* VNMSFX portfolio. No dependencies, no scroll-jacking: every film plays in one click. */
 (() => {
-  // group: ads show first; originals sit behind the More films button
+  // group: ads / films / series, the tabs above the grid. TABS sets each tab's order and card size.
   // layout: feature = full width, wide = 8 of 12 columns, tall = 4 columns over two rows (vertical films), third = 4 columns
   const FILMS = [
+    {
+      id: 'easter', n: '00', title: 'Easter, in one spot', layout: 'tall', group: 'ads', vertical: true,
+      result: '3&times; return on ad spend',
+      kind: 'Paid social spot', runtime: '0:11', label: 'A New York chocolate brand',
+      logline: 'Jellybeans and melting chocolate, cut for the feed. One Easter spot for a New York chocolate brand returned three times its ad&nbsp;spend.',
+    },
     {
       id: 'shallow', n: '01', title: 'SHALLOW', layout: 'tall', group: 'ads', vertical: true,
       kind: 'Spec spot', runtime: '0:20', label: '9:16',
@@ -26,7 +32,7 @@
     {
       id: 'chimp-lab', n: '05', title: 'Chimp Alignment Lab', layout: 'wide', group: 'ads',
       kind: 'Satirical short', runtime: '0:27', label: 'Super 16 look',
-      logline: 'Seven humans sit around one red balloon while chimps in lab coats take notes. One of them cracks. The chimps keep&nbsp;writing.',
+      logline: 'Five humans sit around one red balloon while chimps in lab coats take notes. One of them cracks. The chimps keep&nbsp;writing.',
     },
     {
       id: 'lane', n: '06', title: 'The Lane', layout: 'third', group: 'ads',
@@ -70,7 +76,21 @@
       kind: 'Comedy short', runtime: '1:04', label: 'Deadpan, played straight',
       logline: 'His mask is knotted from his girlfriend&rsquo;s $400 hair extensions. Her mother tied the&nbsp;knots.',
     },
+    {
+      id: 'saints', n: '14', title: 'Saints of Bad Luck', layout: 'feature', group: 'series', href: '/saints-of-bad-luck',
+      kind: 'Original series', runtime: 'Ep.&nbsp;1 free', label: 'Streaming on vnmsfx.com',
+      logline: 'An alien and a gorilla go after her. Vernon Voss stands in their way. A crime series made entirely with AI, one episode at a&nbsp;time.',
+    },
   ];
+  const GROUP = { 'rap-santa': 'films', 'war-chimps': 'films', tornado: 'films', gta6: 'films', 'brush-first': 'films', 'dorian-mv': 'films', 'dorian-ep1': 'series' };
+  FILMS.forEach(f => { f.group = GROUP[f.id] || f.group; });
+  // each tab packs into full 12-column rows: tall + wide + wide, tall + wide + third + third, or one feature
+  const TABS = {
+    all: 'easter:tall dorian-mv:wide golden-hour:wide shallow:tall bank-heist:wide chimp-lab:wide brush-first:tall war-chimps:wide laundromat:third lane:third rap-santa:tall dorian-ep1:wide gta6:third tornado:third saints:feature',
+    ads: 'easter:tall bank-heist:wide golden-hour:third laundromat:third shallow:tall chimp-lab:wide lane:wide',
+    films: 'rap-santa:tall war-chimps:wide tornado:third gta6:third dorian-mv:wide brush-first:third',
+    series: 'saints:feature dorian-ep1:feature',
+  };
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -95,25 +115,33 @@
 
   /* ---------- films ---------- */
   const plain = s => s.replace(/&nbsp;/g, ' ').replace(/&rsquo;/g, '’');
-  const card = f => `
-    <article class="film film-${f.layout} rv" id="${f.id}" data-film="${f.id}">
+  const card = (f, layout, i) => `
+    <article class="film film-${layout} rv" id="${f.id}" data-film="${f.id}">
       <div class="film-frame" style="background-image:url(${media(f.id, '-poster.jpg')})">
-        <video data-loop="${f.id}" muted loop playsinline preload="none" aria-hidden="true"></video>
-        <button class="film-play" type="button" data-play="${f.id}" aria-label="Play ${plain(f.title)} with sound"><span class="tri" aria-hidden="true"></span>${f.layout === 'feature' ? `Watch with sound (${f.runtime})` : 'Watch'}</button>
+        ${f.result ? `<p class="film-result"><b>Result</b>${f.result}</p>` : ''}<video data-loop="${f.id}" muted loop playsinline preload="none" aria-hidden="true"></video>
+        ${f.href ? `<a class="film-play" href="${f.href}"><span class="tri" aria-hidden="true"></span>Watch Episode&nbsp;1 free</a>` : `<button class="film-play" type="button" data-play="${f.id}" aria-label="Play ${plain(f.title)} with sound"><span class="tri" aria-hidden="true"></span>${layout === 'feature' ? `Watch with sound (${f.runtime})` : 'Watch'}</button>`}
       </div>
       <div class="film-info">
-        <h3 class="film-t"><span class="n">${f.n}</span>${f.title}</h3>
+        <h3 class="film-t"><span class="n">${String(i + 1).padStart(2, '0')}</span>${f.title}</h3>
         <p class="film-tags mono">${f.kind} &middot; <b>${f.runtime}</b> &middot; ${f.label}</p>
         <p class="film-log">${f.logline}</p>
       </div>
     </article>`;
-  $('[data-films]').innerHTML = FILMS.filter(f => f.group === 'ads').map(card).join('');
-  $('[data-films-more]').innerHTML = FILMS.filter(f => f.group === 'originals').map(card).join('');
+  const grid = $('[data-films]');
+  let loops = [], near, vis, tabbed = false;
+  const renderTab = tab => {
+    grid.innerHTML = TABS[tab].split(' ').map((x, i) => { const [id, lay] = x.split(':'); return card(FILMS.find(f => f.id === id), lay, i); }).join('');
+    loops = $$('[data-loop]', grid);
+    if (near) loops.forEach(v => { near.observe(v); vis.observe(v); });
+    $$('[data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+    if (tabbed) $$('.rv', grid).forEach(el => el.classList.add('in'));
+    tabbed = true;
+  };
+  $$('[data-tab]').forEach(b => b.addEventListener('click', () => { renderTab(b.dataset.tab); track('work_tab', { tab: b.dataset.tab }); }));
 
   // card loops play only while on screen, and load only when they get close
-  const loops = $$('[data-loop]');
   if (!reduce) {
-    const near = new IntersectionObserver(es => es.forEach(e => {
+    near = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       const v = e.target; near.unobserve(v);
       const f = FILMS.find(x => x.id === v.dataset.loop);
@@ -122,13 +150,13 @@
       // landed straight on this card (share link, fast flick): the visible check already fired before src existed
       if (v.dataset.vis) v.play().catch(() => {});
     }), { rootMargin: '60% 0px' });
-    const vis = new IntersectionObserver(es => es.forEach(e => {
+    vis = new IntersectionObserver(es => es.forEach(e => {
       const v = e.target;
       if (e.isIntersecting) v.dataset.vis = '1'; else delete v.dataset.vis;
       if (e.isIntersecting) { if (v.src) v.play().catch(() => {}); } else if (!v.paused) v.pause();
     }), { threshold: .35 });
-    loops.forEach(v => { near.observe(v); vis.observe(v); });
   }
+  renderTab('all');
 
   /* ---------- player ---------- */
   const dlg = $('[data-player]'), dv = $('video', dlg), cap = $('.player-cap', dlg), share = $('[data-share]', dlg);
@@ -151,6 +179,7 @@
     if (!card || e.target.closest('a')) return;
     const id = card.dataset.play || card.dataset.film;
     const f = FILMS.find(x => x.id === id);
+    if (f && f.href) { location.href = f.href; return; }
     if (f) openPlayer(f, card.dataset.from);
   });
   const close = () => {
@@ -170,15 +199,10 @@
     (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(
       () => { share.textContent = 'Link copied'; }, () => { share.textContent = url; });
   });
-  // originals stay folded until asked for, so phones reach the offer sooner
-  const more = $('[data-more]'), moreBtn = $('[data-more-btn]');
-  const openMore = () => { if (!more.hidden) return; more.hidden = false; moreBtn.setAttribute('aria-expanded', 'true'); moreBtn.hidden = true; };
-  moreBtn.addEventListener('click', () => { openMore(); track('more_films'); more.querySelector('.film')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
   // /film/<id> share links land on /#<id>: bring that film forward
   const deep = () => {
     const el = location.hash && FILMS.some(f => '#' + f.id === location.hash) && $(location.hash);
     if (!el) return;
-    if (more.contains(el)) openMore();
     el.scrollIntoView({ block: 'center' });
     el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2400);
   };
@@ -281,7 +305,7 @@
     const sync = () => {
       const sel = picks.filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.pick);
       const what = sel.length === picks.length ? 'the full campaign' : join(sel);
-      cta.innerHTML = (sel.length ? `Book a call: ${what}` : 'Book a call and tell us what you need') + ' <span aria-hidden="true">&rarr;</span>';
+      cta.innerHTML = (sel.length ? `Book a call: ${what}` : 'Book a call and scope your campaign') + ' <span aria-hidden="true">&rarr;</span>';
       cta.dataset.notes = sel.length ? `Interested in: ${what}` : '';
       // before the Cal embed loads the link opens cal.com in a tab: carry the picks there too
       cta.href = 'https://cal.com/vnmsfx/creative-call' + (sel.length ? '?notes=' + encodeURIComponent(cta.dataset.notes) : '');
