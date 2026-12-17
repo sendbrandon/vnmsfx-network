@@ -1,66 +1,72 @@
 /* VNMSFX portfolio. No dependencies, no scroll-jacking: every film plays in one click. */
 (() => {
+  // group: ads show first; originals sit behind the More films button
   // layout: feature = full width, wide = 8 of 12 columns, tall = 4 columns over two rows (vertical films), third = 4 columns
   const FILMS = [
     {
-      id: 'lane', n: '01', title: 'The Lane', layout: 'feature',
-      kind: 'Surreal fashion film', runtime: '0:19', label: '4:3, film finish',
-      logline: 'One black coat, one crosswalk in Times Square. Mid-stride the city slips: a grocery aisle, a glacier, a forest floor, then back to the yellow&nbsp;cabs.',
-    },
-    {
-      id: 'laundromat', n: '02', title: 'Dry Clean Only', layout: 'wide',
-      kind: 'High-fashion film', runtime: '0:19', label: 'No dialogue',
-      logline: 'After hours in a laundromat. One coin rolls across the tiles, and two strangers in silver shades refuse to look&nbsp;first.',
-    },
-    {
-      id: 'shallow', n: '03', title: 'SHALLOW', layout: 'tall', vertical: true,
+      id: 'shallow', n: '01', title: 'SHALLOW', layout: 'tall', group: 'ads', vertical: true,
       kind: 'Spec spot', runtime: '0:20', label: '9:16',
       logline: 'A drink called SHALLOW. Lightly sparkling, zero depth. Poolside, cut to the&nbsp;beat.',
     },
     {
-      id: 'chimp-lab', n: '04', title: 'Chimp Alignment Lab', layout: 'wide',
-      kind: 'Satirical short', runtime: '0:27', label: 'Super 16 look',
-      logline: 'Seven humans sit around one red balloon while chimps in lab coats take notes. One of them cracks. The chimps keep&nbsp;writing.',
-    },
-    {
-      id: 'brush-first', n: '05', title: 'Brush First', layout: 'tall', vertical: true,
-      kind: 'Animated short', runtime: '0:28', label: '9:16',
-      logline: 'A villain&rsquo;s lair, a crew on the couch, and two fighters going to war over one golden toothbrush. Somebody in this room needs it&nbsp;badly.',
-    },
-    {
-      id: 'bank-heist', n: '06', title: 'Bank Heist', layout: 'wide',
+      id: 'bank-heist', n: '02', title: 'Bank Heist', layout: 'wide', group: 'ads',
       kind: 'Brand film', runtime: '0:31', label: '35mm look',
       logline: '&ldquo;Checking or savings?&rdquo; Three women in VNMSFX jackets hold up a bank, then stop mid-robbery to argue about suede. The only witness statement: spell the logo on the&nbsp;back.',
     },
     {
-      id: 'golden-hour', n: '07', title: 'Golden Hour', layout: 'third',
+      id: 'golden-hour', n: '03', title: 'Golden Hour', layout: 'third', group: 'ads',
       kind: 'Spec ad for FLORA', runtime: '1:14', label: 'Stylised 3D',
       logline: '4:51 PM on a desert road. A director who can&rsquo;t say no wrecks a car shoot one client note at a&nbsp;time.',
     },
     {
-      id: 'gta6', n: '08', title: '0.4 Miles: Countdown to GTA&nbsp;6', layout: 'third',
-      kind: 'Comedy short', runtime: '0:48', label: 'Made in 27 hours',
-      logline: 'Midnight, launch night. A delivery driver skips the last stop and drives off with a kid&rsquo;s PS5. Three friends on scooters and a pit bull chase him&nbsp;down.',
+      id: 'laundromat', n: '04', title: 'Dry Clean Only', layout: 'third', group: 'ads',
+      kind: 'High-fashion film', runtime: '0:19', label: 'No dialogue',
+      logline: 'After hours in a laundromat. One coin rolls across the tiles, and two strangers in silver shades refuse to look&nbsp;first.',
     },
     {
-      id: 'rap-santa', n: '09', title: 'Rap Santa', layout: 'tall', vertical: true,
+      id: 'chimp-lab', n: '05', title: 'Chimp Alignment Lab', layout: 'wide', group: 'ads',
+      kind: 'Satirical short', runtime: '0:27', label: 'Super 16 look',
+      logline: 'Seven humans sit around one red balloon while chimps in lab coats take notes. One of them cracks. The chimps keep&nbsp;writing.',
+    },
+    {
+      id: 'lane', n: '06', title: 'The Lane', layout: 'third', group: 'ads',
+      kind: 'Surreal fashion film', runtime: '0:19', label: '4:3, film finish',
+      logline: 'One black coat, one crosswalk in Times Square. Mid-stride the city slips: a grocery aisle, a glacier, a forest floor, then back to the yellow&nbsp;cabs.',
+    },
+    {
+      id: 'rap-santa', n: '07', title: 'Rap Santa', layout: 'tall', group: 'originals', vertical: true,
       kind: 'Comedy music video', runtime: '1:07', label: '9:16, 35mm look',
       logline: '&ldquo;I came up in the trenches. North Pole, no heat.&rdquo; Ten million roofs, stale cookies, skim milk. Santa sits down for the interview, then takes the reindeer to the&nbsp;Bronx.',
     },
     {
-      id: 'war-chimps', n: '10', title: 'War Chimps: GOMBE', layout: 'third',
+      id: 'war-chimps', n: '08', title: 'War Chimps: GOMBE', layout: 'wide', group: 'originals',
       kind: 'Series trailer', runtime: '0:53', label: 'VNMSFX Originals',
       // full-quality cut lives in Vercel Blob when set; empty = the 1080p file in /portfolio/media
       hq: '',
       logline: 'Forty years of hunting come down to one chimp general and the red storm crossing&nbsp;Mars.',
     },
     {
-      id: 'dorian-mv', n: '11', title: 'Dorian: the music video', layout: 'third',
+      id: 'tornado', n: '09', title: 'Tornado', layout: 'third', group: 'originals',
+      kind: 'Original short', runtime: '0:55', label: '2.13:1, desert storm',
+      logline: 'Two storm chasers put a tornado in the ground. The desert gives it back, and there is only one seat&nbsp;out.',
+    },
+    {
+      id: 'gta6', n: '10', title: '0.4 Miles: Countdown to GTA&nbsp;6', layout: 'third', group: 'originals',
+      kind: 'Comedy short', runtime: '0:48', label: 'Made in 27 hours',
+      logline: 'Midnight, launch night. A delivery driver skips the last stop and drives off with a kid&rsquo;s PS5. Three friends on scooters and a pit bull chase him&nbsp;down.',
+    },
+    {
+      id: 'brush-first', n: '11', title: 'Brush First', layout: 'tall', group: 'originals', vertical: true,
+      kind: 'Animated short', runtime: '0:28', label: '9:16',
+      logline: 'A villain&rsquo;s lair, a crew on the couch, and two fighters going to war over one golden toothbrush. Somebody in this room needs it&nbsp;badly.',
+    },
+    {
+      id: 'dorian-mv', n: '12', title: 'Dorian: the music video', layout: 'wide', group: 'originals',
       kind: 'Music video', runtime: '1:10', label: 'Made in one day',
       logline: 'Dorian re-books his prom and shoots it like an expensive rap video. He never takes the mask&nbsp;off.',
     },
     {
-      id: 'dorian-ep1', n: '12', title: 'Dorian, Ep.&nbsp;1', layout: 'wide',
+      id: 'dorian-ep1', n: '13', title: 'Dorian, Ep.&nbsp;1', layout: 'wide', group: 'originals',
       kind: 'Comedy short', runtime: '1:04', label: 'Deadpan, played straight',
       logline: 'His mask is knotted from his girlfriend&rsquo;s $400 hair extensions. Her mother tied the&nbsp;knots.',
     },
@@ -89,7 +95,7 @@
 
   /* ---------- films ---------- */
   const plain = s => s.replace(/&nbsp;/g, ' ').replace(/&rsquo;/g, '’');
-  $('[data-films]').innerHTML = FILMS.map(f => `
+  const card = f => `
     <article class="film film-${f.layout} rv" id="${f.id}" data-film="${f.id}">
       <div class="film-frame" style="background-image:url(${media(f.id, '-poster.jpg')})">
         <video data-loop="${f.id}" muted loop playsinline preload="none" aria-hidden="true"></video>
@@ -100,7 +106,9 @@
         <p class="film-tags mono">${f.kind} &middot; <b>${f.runtime}</b> &middot; ${f.label}</p>
         <p class="film-log">${f.logline}</p>
       </div>
-    </article>`).join('');
+    </article>`;
+  $('[data-films]').innerHTML = FILMS.filter(f => f.group === 'ads').map(card).join('');
+  $('[data-films-more]').innerHTML = FILMS.filter(f => f.group === 'originals').map(card).join('');
 
   // card loops play only while on screen, and load only when they get close
   const loops = $$('[data-loop]');
@@ -162,10 +170,15 @@
     (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(
       () => { share.textContent = 'Link copied'; }, () => { share.textContent = url; });
   });
+  // originals stay folded until asked for, so phones reach the offer sooner
+  const more = $('[data-more]'), moreBtn = $('[data-more-btn]');
+  const openMore = () => { if (!more.hidden) return; more.hidden = false; moreBtn.setAttribute('aria-expanded', 'true'); moreBtn.hidden = true; };
+  moreBtn.addEventListener('click', () => { openMore(); track('more_films'); more.querySelector('.film')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
   // /film/<id> share links land on /#<id>: bring that film forward
   const deep = () => {
     const el = location.hash && FILMS.some(f => '#' + f.id === location.hash) && $(location.hash);
     if (!el) return;
+    if (more.contains(el)) openMore();
     el.scrollIntoView({ block: 'center' });
     el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2400);
   };
@@ -270,6 +283,8 @@
       const what = sel.length === picks.length ? 'the full campaign' : join(sel);
       cta.innerHTML = (sel.length ? `Book a call: ${what}` : 'Book a call and tell us what you need') + ' <span aria-hidden="true">&rarr;</span>';
       cta.dataset.notes = sel.length ? `Interested in: ${what}` : '';
+      // before the Cal embed loads the link opens cal.com in a tab: carry the picks there too
+      cta.href = 'https://cal.com/vnmsfx/creative-call' + (sel.length ? '?notes=' + encodeURIComponent(cta.dataset.notes) : '');
     };
     picks.forEach((b, i) => {
       b.addEventListener('click', () => {
