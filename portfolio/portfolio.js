@@ -32,7 +32,7 @@
     {
       id: 'chimp-lab', n: '05', title: 'Chimp Alignment Lab', layout: 'wide', group: 'ads',
       kind: 'Satirical short', runtime: '0:27', label: 'Super 16 look',
-      logline: 'Seven humans sit around one red balloon while chimps in lab coats take notes. One of them cracks. The chimps keep&nbsp;writing.',
+      logline: 'Five humans sit around one red balloon while chimps in lab coats take notes. One of them cracks. The chimps keep&nbsp;writing.',
     },
     {
       id: 'lane', n: '06', title: 'The Lane', layout: 'third', group: 'ads',
@@ -305,7 +305,7 @@
     const sync = () => {
       const sel = picks.filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.pick);
       const what = sel.length === picks.length ? 'the full campaign' : join(sel);
-      cta.innerHTML = (sel.length ? `Book a call: ${what}` : 'Book a call and tell us what you need') + ' <span aria-hidden="true">&rarr;</span>';
+      cta.innerHTML = (sel.length ? `Book a call: ${what}` : 'Book a call and scope your campaign') + ' <span aria-hidden="true">&rarr;</span>';
       cta.dataset.notes = sel.length ? `Interested in: ${what}` : '';
       // before the Cal embed loads the link opens cal.com in a tab: carry the picks there too
       cta.href = 'https://cal.com/vnmsfx/creative-call' + (sel.length ? '?notes=' + encodeURIComponent(cta.dataset.notes) : '');
